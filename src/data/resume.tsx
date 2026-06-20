@@ -218,6 +218,40 @@ export const DATA = {
     // },
   ],
   projects: [
+     {
+      title: "PrepSlay",
+      href: "https://prepslay.vercel.app",
+      dates: "May 2025 - June 2025",
+      active: true,
+      description:
+        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+      technologies: [
+        "React",  
+        "Javascript",
+        "Tailwind CSS", 
+        "Vapi",
+        "Supabase",
+        "OAuth",
+        "Play.ht",
+        "Deepgram",
+        "Openrouter",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://prepslay.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/BigYikes.js",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+       image: "",
+      video:
+        "/prep.mp4",
+    },
 
     {
       title: "NotMedium",
@@ -375,40 +409,6 @@ export const DATA = {
        image: "",
       video:
         "/kwik.mp4",
-    },
-    {
-      title: "PrepSlay",
-      href: "https://prepslay.vercel.app",
-      dates: "May 2025 - June 2025",
-      active: true,
-      description:
-        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
-      technologies: [
-        "React",  
-        "Javascript",
-        "Tailwind CSS", 
-        "Vapi",
-        "Supabase",
-        "OAuth",
-        "Play.ht",
-        "Deepgram",
-        "Openrouter",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://prepslay.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/BigYikes.js",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-       image: "",
-      video:
-        "/prep.mp4",
     },
     {
       title: "Synos",
