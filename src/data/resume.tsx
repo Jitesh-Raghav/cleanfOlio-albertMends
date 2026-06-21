@@ -37,6 +37,9 @@ export const DATA = {
     "Ffmpeg",
     "HLD",
     "LLD",
+    "JUnit",
+    "Maven",
+    "Design Patterns"
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
