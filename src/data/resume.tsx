@@ -142,8 +142,8 @@ export const DATA = {
       location: "Remote",
       title: "Active Contributor to Community Projects",
       logoUrl: "/os.png",
-      start: "Jan 2024",
-      end: "Oct 2023",
+      start: "Oct 2023",
+      end: "Jan 2024",
       description:
         "Regularly contribute to open-source projects, focusing on Java, Spring Boot, Next.js etc. Contributions include bug fixes, new feature implementations, and code optimization across various repositories. Collaborate with global developers, enhancing code quality and fostering continuous learning within the open-source community"
       },
