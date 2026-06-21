@@ -889,7 +889,7 @@ export const DATA = {
     },
      {
       title: "System Design for Beginners By Arpit Bhayani",
-      dates: "May, 025",
+      dates: "May, 2025",
       location: "arpitbhayani.me",
       description:
        "Brushed up on some of the important system design concepts important for deeper understanding of scalable systems.",      image:
@@ -899,14 +899,22 @@ export const DATA = {
     },
      {
       title: "LLD by Concept & Coding",
-      dates: "April, 26",
+      dates: "April, 2026",
       location: "YouTube",
       description:
        "Learned low level design in deep with Design Patterns and real problems",      image:
         "/lld.webp",
       win: "1st Place Winner",
     },
-
+     {
+      title: "Frontend System Design Course",
+      dates: "June, 2026",
+      location: "LearnersBucket",
+      description:
+       "Deepdived in frontend system design to master frontend and machine coding rounds",      image:
+        "/lb.png",
+      win: "1st Place Winner",
+    },
 
 
 
