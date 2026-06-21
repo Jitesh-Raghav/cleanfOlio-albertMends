@@ -154,7 +154,7 @@ export const DATA = {
       location: "Remote",
       title: "Freelance Software Engineeer",
       logoUrl: "/atomic.png",
-      start: "June 2023",
+      start: "Jun 2023",
       end: "Dec 2023",
       description:
        "Developed and deployed full-stack applications using Java, Spring Boot, React, and Next.js for diverse clients. Delivered tailored software solutions by gathering requirements, managing timelines, and adapting to client feedback, all while ensuring high-quality, scalable results."
