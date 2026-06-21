@@ -857,42 +857,6 @@ export const DATA = {
       // ],
     },
     {
-      title: "AWS Certified Cloud Practitioner",
-      dates: "July, 2024",
-      location: "freeCodeCamp",
-      description:
-        "Explored AWS core services, including EC2, S3, and Lambda, while learning to deploy and manage scalable cloud applications.", image:
-        "/aws.webp",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2017/white.svg",
-      // links: [
-      //   {
-      //     title: "Source",
-      //     icon: <Icons.github className="h-4 w-4" />,
-      //     href: "https://github.com/ShareShip/ShareShip",
-      //   },
-      //   {
-      //     title: "Site",
-      //     icon: <Icons.globe className="h-4 w-4" />,
-      //     href: "https://share-ship.herokuapp.com/",
-      //   },
-      // ],
-    },
-    {
-      title: "DevOps course",
-      dates: "Oct, 2024",
-      location: "freeCodeCamp",
-      description:
-       "Gained knowledge in DevOps practices, including CI/CD pipelines, infrastructure as code, and containerization using Docker.",     image:
-        "/devops.webp",
-      // links: [
-      //   {
-      //     title: "Source",
-      //     icon: <Icons.github className="h-4 w-4" />,
-      //     href: "https://github.com/nsagirlfriend/nsagirlfriend",
-      //   },
-      // ],
-    },
-    {
       title: "System Design for Beginners",
       dates: "May, 2024",
       location: "freeCodeCamp",
@@ -933,6 +897,16 @@ export const DATA = {
       win: "1st Place Winner",
      
     },
+     {
+      title: "LLD by Concept & Coding",
+      dates: "April, 26",
+      location: "YouTube",
+      description:
+       "Learned low level design in deep with Design Patterns and real problems",      image:
+        "/lld.webp",
+      win: "1st Place Winner",
+    },
+
 
 
 
