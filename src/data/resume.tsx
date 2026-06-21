@@ -142,8 +142,8 @@ export const DATA = {
       location: "Remote",
       title: "Active Contributor to Community Projects",
       logoUrl: "/os.png",
-      start: "",
-      end: "",
+      start: "Jan 2024",
+      end: "Oct 2023",
       description:
         "Regularly contribute to open-source projects, focusing on Java, Spring Boot, Next.js etc. Contributions include bug fixes, new feature implementations, and code optimization across various repositories. Collaborate with global developers, enhancing code quality and fostering continuous learning within the open-source community"
       },
@@ -154,8 +154,8 @@ export const DATA = {
       location: "Remote",
       title: "Freelance Software Engineeer",
       logoUrl: "/atomic.png",
-      start: "",
-      end: "",
+      start: "June 2023",
+      end: "Dec 2023",
       description:
        "Developed and deployed full-stack applications using Java, Spring Boot, React, and Next.js for diverse clients. Delivered tailored software solutions by gathering requirements, managing timelines, and adapting to client feedback, all while ensuring high-quality, scalable results."
        },
