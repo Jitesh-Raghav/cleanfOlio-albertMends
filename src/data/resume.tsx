@@ -98,18 +98,7 @@ export const DATA = {
       end: "Present",
       description:
         "Worked on developing backend microservices with Java, Spring Boot, REST APIs, and databases, while assisting in integration, testing and CI/CD deployments." },
-    {
-      company: "Open Source Contributor",
-      href: "https://li.me/",
-      badges: [],
-      location: "Remote",
-      title: "Active Contributor to Community Projects",
-      logoUrl: "/os.png",
-      start: "Oct 2023",
-      end: "Present",
-      description:
-        "Regularly contribute to open-source projects, focusing on Java, Spring Boot, Next.js etc. Contributions include bug fixes, new feature implementations, and code optimization across various repositories. Collaborate with global developers, enhancing code quality and fostering continuous learning within the open-source community"
-      },
+    
          {
       company: "ViragVigyan",
       href: "https://www.viragvigyan.com/",
@@ -121,18 +110,7 @@ export const DATA = {
       end: "Jun 2025",
       description:
       "Built a full-stack warehouse management dashboard with Spring Boot, React, and MySQL, enabling real-time inventory and order tracking. Developed a movie website with dynamic search and filtering features. Contributed across frontend and backend, optimized APIs, and followed agile practices."},
-    {
-      company: "Upwork",
-      href: "https://www.upwork.com/freelancers/~01fdf6a38198f395a4",
-      badges: [],
-      location: "Remote",
-      title: "Freelance Software Engineeer",
-      logoUrl: "/atomic.png",
-      start: "Dec 2023",
-      end: "Jan 2025",
-      description:
-       "Developed and deployed full-stack applications using Java, Spring Boot, React, and Next.js for diverse clients. Delivered tailored software solutions by gathering requirements, managing timelines, and adapting to client feedback, all while ensuring high-quality, scalable results."
-       },
+    
     // {
     //   company: "Shopify",
     //   badges: [],
@@ -157,6 +135,30 @@ export const DATA = {
       description:
        "Collaborated on backend development projects, building and optimizing APIs using Java and Spring Boot. Contributed to codebase maintenance, debugging, and implementing new features. Gained experience in agile development and hands-on exposure to production-level code, enhancing software quality and performance."
     },
+    {
+      company: "Open Source Contributor",
+      href: "https://li.me/",
+      badges: [],
+      location: "Remote",
+      title: "Active Contributor to Community Projects",
+      logoUrl: "/os.png",
+      start: "",
+      end: "",
+      description:
+        "Regularly contribute to open-source projects, focusing on Java, Spring Boot, Next.js etc. Contributions include bug fixes, new feature implementations, and code optimization across various repositories. Collaborate with global developers, enhancing code quality and fostering continuous learning within the open-source community"
+      },
+      {
+      company: "Upwork",
+      href: "https://www.upwork.com/freelancers/~01fdf6a38198f395a4",
+      badges: [],
+      location: "Remote",
+      title: "Freelance Software Engineeer",
+      logoUrl: "/atomic.png",
+      start: "",
+      end: "",
+      description:
+       "Developed and deployed full-stack applications using Java, Spring Boot, React, and Next.js for diverse clients. Delivered tailored software solutions by gathering requirements, managing timelines, and adapting to client feedback, all while ensuring high-quality, scalable results."
+       },
  
     // {
     //   company: "Splunk",
