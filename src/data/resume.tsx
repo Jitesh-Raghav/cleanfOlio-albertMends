@@ -26,6 +26,7 @@ export const DATA = {
     "Next.js",
     "TypeScript",
     "Tailwind",
+    "Playwright",
     "Git",
     "Docker",
     "SQL",
