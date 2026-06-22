@@ -73,7 +73,7 @@ export const DATA = {
       },
       Resume: {
         name: "Jitesh Resume",
-        url: "https://drive.google.com/file/d/1HWsg3TqlGALl1mfoWZhkm2UqNesQrPdq/view?usp=sharing",
+        url: "https://drive.google.com/file/d/1Kz4zgP-2aWpW3tvALQ_KFwHlOWd0iTtD/view?usp=sharing",
         icon: Icons.Resume,
         navbar: true,
       },
