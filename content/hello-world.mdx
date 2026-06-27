@@ -1,24 +1,35 @@
 ---
-title: "Hello World"
-publishedAt: "2024-06-18"
-summary: "My first post on my new blog."
+title: "CAP Theorem Isn't What Most Engineers Think"
+publishedAt: "2026-06-28"
+summary: "CAP Theorem doesn't mean choosing any two out of three. The tradeoff only exists during a network partition."
 ---
 
-Hi there!
+Most engineers explain CAP Theorem as *"Choose any two: Consistency, Availability, and Partition Tolerance."* While it sounds simple, it isn't actually correct.
 
-```jsx
-console.log("Hello World");
+CAP Theorem only matters when a **network partition** occurs. In normal conditions, a distributed system can provide all three.
+
+Imagine two database servers that suddenly lose communication with each other.
+
+```text
+Client
+  |
+Server A   ✕────────✕   Server B
 ```
 
+Now suppose a user updates their bank balance on **Server A**, while another user reads the balance from **Server B**.
 
----
-title: "Hello World 2"
-publishedAt: "2024-06-18"
-summary: "My first post on my new blog."
----
+The system has two choices:
 
-Hi there!
+```text
+Consistency
+✔ Reject the read request until both servers synchronize.
 
-```jsx
-console.log("Hello World");
+Availability
+✔ Return a response immediately, even if the data is stale.
 ```
+
+Since modern distributed systems must tolerate network failures, **Partition Tolerance isn't optional**. The real decision is whether to prioritize **Consistency** or **Availability** while the partition exists.
+
+This is why banking systems typically favor consistency, while social media platforms often favor availability with eventual consistency.
+
+The next time someone says *"CAP means pick any two,"* you'll know the missing piece: **the tradeoff only exists when the network breaks.**
