@@ -1,0 +1,51 @@
+---
+title: "Why CQRS Can Make Your APIs Faster"
+publishedAt: "2026-06-28"
+summary: "Separating reads and writes isn't overengineering. It's a powerful pattern for scaling modern applications."
+---
+
+CQRS stands for **Command Query Responsibility Segregation**. The idea is simple: **reads and writes have different responsibilities**, so why force them to use the same model?
+
+Instead of one service handling everything, CQRS separates operations into:
+
+```text
+Command  -> Create, Update, Delete
+
+Query    -> Read data
+```
+
+For example, in an e-commerce application:
+
+```text
+POST /orders
+      |
+Command Service
+      |
+   Database
+
+GET /orders
+      |
+ Query Service
+      |
+ Read Replica / Cache
+```
+
+This separation allows each side to scale independently. Read-heavy applications can use replicas, caches, or optimized views without affecting write performance.
+
+A simple Java example:
+
+```java
+// Command
+orderService.createOrder(request);
+
+// Query
+OrderDto order = orderQueryService.getOrder(orderId);
+```
+
+CQRS is especially useful when:
+* Reads greatly outnumber writes.
+* Different models are needed for reading and writing.
+* Read performance is critical.
+* Event-driven architectures are used.
+
+CQRS isn't necessary for every application, but at scale it improves performance, maintainability, and flexibility by allowing each side to evolve independently.
