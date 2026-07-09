@@ -1,9 +1,13 @@
 import { getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
+import { CommentSystem } from "@/components/blog/comment-system";
+import { getBlogInteractions } from "@/lib/blog-interactions";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -59,6 +63,8 @@ export default async function Blog({
     notFound();
   }
 
+  const interactions = await getBlogInteractions(params.slug);
+
   return (
     <section id="blog">
       <script
@@ -97,6 +103,13 @@ export default async function Blog({
         className="prose dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
+
+      <CommentSystem
+        slug={params.slug}
+        initialComments={interactions.comments}
+        initialUpvotes={interactions.upvotes}
+        initialDownvotes={interactions.downvotes}
+      />
     </section>
   );
 }
