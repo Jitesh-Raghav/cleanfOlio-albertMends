@@ -376,11 +376,11 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <motion.button whileTap={{ scale: 0.97 }} onClick={() => void toggleArticleVote("up")} className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition", voteState[`article:${slug}`] === "up" ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200")}> 
           <ArrowBigUp size={16} />
-          Upvote {upvotes}
+          {upvotes}
         </motion.button>
         <motion.button whileTap={{ scale: 0.97 }} onClick={() => void toggleArticleVote("down")} className={cn("inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm transition", voteState[`article:${slug}`] === "down" ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400" : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200")}> 
           <ArrowBigDown size={16} />
-          Downvote {downvotes}
+          {downvotes}
         </motion.button>
       </div>
       
@@ -505,8 +505,9 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
             <button key={value} onClick={() => setSortBy(value)} className={cn("rounded-full px-3 py-1.5 text-sm capitalize transition", sortBy === value ? "bg-black text-white dark:bg-white dark:text-black" : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800")}>{value}</button>
           ))}
         </div>
-        <div className="text-sm text-neutral-500 dark:text-neutral-400">Sorted by {sortBy}</div>
-      </div>
+        <div className="hidden text-sm text-neutral-500 dark:text-neutral-400 md:block">
+  Sorted by {sortBy}
+</div> </div>
 
       <div className="mt-6 space-y-4">
         {sortedComments.length === 0 ? (
@@ -527,7 +528,7 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
                     <p className="font-medium text-sm">{comment.username}</p>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">{formatTime(comment.createdAt)}</p>
                   </div>
-                  <div className="flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 px-2 py-1 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+                  {/* <div className="flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 px-2 py-1 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
                    <span className="font-medium text-neutral-900 dark:text-white">
         {comment.username}
     </span>
@@ -542,23 +543,23 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
             <span>{comment.score} upvotes</span>
         </>
     )}
-                  </div>
+                  </div> */}
                 </div>
                 <div className="prose prose-sm mt-3 max-w-none break-words text-neutral-700 dark:prose-invert dark:text-neutral-300">
                   <ReactMarkdown rehypePlugins={[rehypeSanitize]}>{comment.markdown}</ReactMarkdown>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
                   <button onClick={() => setReplyTo(comment.id)} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800">
-                    <Reply size={14} /> Reply
+                    <Reply size={14} /> 
                   </button>
                   {/* <button className="inline-flex items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800">
                     <Copy size={14} /> Copy link
                   </button> */}
                   <motion.button whileTap={{ scale: 0.96 }} onClick={() => void toggleCommentVote(comment.id, "up")} className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1.5 transition", voteState[comment.id] === "up" ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "border-neutral-200 text-neutral-600 hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800")}> 
-                    <ArrowBigUp size={14} /> Upvote
+                    <ArrowBigUp size={14} /> 
                   </motion.button>
                   <motion.button whileTap={{ scale: 0.96 }} onClick={() => void toggleCommentVote(comment.id, "down")} className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1.5 transition", voteState[comment.id] === "down" ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-400" : "border-neutral-200 text-neutral-600 hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800")}> 
-                    <ArrowBigDown size={14} /> Downvote
+                    <ArrowBigDown size={14} />
                   </motion.button>
                 </div>
                 {comment.replies?.length ? <div className="mt-4 space-y-3 border-l border-neutral-200 pl-4 dark:border-neutral-800">
