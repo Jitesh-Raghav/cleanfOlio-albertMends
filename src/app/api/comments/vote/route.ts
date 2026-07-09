@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { toggleArticleVote, toggleCommentVote } from "@/lib/blog-interactions";
+import { toggleArticleVote, toggleCommentVote, hasPersistentStore } from "@/lib/blog-interactions";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -10,6 +10,10 @@ export async function POST(request: Request) {
 
   if (!slug || !visitorId) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+  }
+
+  if (!hasPersistentStore()) {
+    return NextResponse.json({ error: "Voting is unavailable: no persistent store configured" }, { status: 503 });
   }
 
   if (commentId) {

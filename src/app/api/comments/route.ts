@@ -47,5 +47,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Too many comments. Please try again later." }, { status: 429 });
   }
 
+  if ("error" in result) {
+    return NextResponse.json({ error: result.error }, { status: 503 });
+  }
+
   return NextResponse.json(result);
 }

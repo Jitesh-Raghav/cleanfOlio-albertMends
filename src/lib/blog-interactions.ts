@@ -48,6 +48,15 @@ function getRedisClient() {
   return new Redis({ url, token });
 }
 
+export function hasPersistentStore() {
+  try {
+    const redis = getRedisClient();
+    return Boolean(redis) || useFallbackStore;
+  } catch {
+    return useFallbackStore;
+  }
+}
+
 function createDefaultState(): BlogInteractionState {
   return {
     upvotes: 0,
@@ -285,6 +294,14 @@ export async function addBlogComment(
   const allowed = await canCreateComment(slug, input.visitorId);
   if (!allowed) {
     return { rateLimited: true };
+  }
+
+  const redis = getRedisClient();
+  // If we're running in an environment where fallback filesystem
+  // persistence is disabled (e.g. Vercel) and Redis is not configured,
+  // we must not accept comments because they cannot be persisted.
+  if (!redis && !useFallbackStore) {
+    return { error: "Comments are unavailable: no persistent store configured" };
   }
 
   const state = await getStoredState(slug);
