@@ -63,7 +63,15 @@ export default async function Blog({
     notFound();
   }
 
-  const interactions = await getBlogInteractions(params.slug);
+  let interactions;
+  try {
+    interactions = await getBlogInteractions(params.slug);
+  } catch (err) {
+    // Avoid crashing the Server Component render in production.
+    // Log and continue with an empty interactions state.
+    console.error("getBlogInteractions failed:", err);
+    interactions = { comments: [], upvotes: 0, downvotes: 0 };
+  }
 
   return (
     <section id="blog">
