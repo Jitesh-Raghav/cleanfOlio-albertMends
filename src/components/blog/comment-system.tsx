@@ -7,7 +7,9 @@ import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import { cn } from "@/lib/utils";
-import type { CommentNode, VoteType } from "@/lib/blog-interactions";
+import type { CommentNode, VoteType } from "@/lib/blog-interactions";import { AnimatePresence } from "framer-motion";
+
+
 
 const ADJECTIVES = ["Shadow", "Silent", "Iron", "Crimson", "Night", "Nova", "Pixel", "Binary", "Blue", "Echo", "Cipher", "Byte", "Frost", "Dark", "Quantum", "Ghost", "Stack", "Code", "Metal", "Bright"];
 const NOUNS = ["Fox", "Wolf", "Byte", "Falcon", "Nomad", "Knight", "Ghost", "Pixel", "Comet", "Storm", "X", "Wizard", "Nova", "Phoenix", "Coder", "Hunter", "Packet", "Raven", "Cipher", "Engine"];
@@ -135,6 +137,7 @@ function updateCommentScore(nodes: LocalComment[], commentId: string, previousTy
 export function CommentSystem({ slug, initialComments, initialUpvotes, initialDownvotes }: CommentSystemProps) {
   const [comments, setComments] = useState<LocalComment[]>(() => (initialComments ?? []).map((comment) => ({ ...comment, replies: comment.replies ?? [], localVote: null })));
   const [draft, setDraft] = useState("");
+  const [isComposerOpen, setIsComposerOpen] = useState(false);
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<CommentSort>("newest");
   const [isPosting, setIsPosting] = useState(false);
@@ -357,12 +360,12 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
     <section className="mt-10 max-w-[760px] rounded-2xl border border-neutral-200/80 bg-white/70 p-4 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.2)] backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/80 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200/80 pb-4 dark:border-neutral-800">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300">
+          {/* <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300">
             <Sparkles size={12} />
             Discussion
-          </div>
-          <h2 className="text-lg font-semibold tracking-tight">Developer discussion</h2>
-          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Thoughtful feedback, ideas, and reactions from the community.</p>
+          </div> */}
+          <h2 className="text-lg font-semibold tracking-tight">Liked the blog?</h2>
+          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Maybe upvote and drop a comment. I can take it.</p>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100/80 px-3 py-2 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300">
           <MessageCircle size={16} />
@@ -380,30 +383,121 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
           Downvote {downvotes}
         </motion.button>
       </div>
+      
 
-      <div className="mt-5 rounded-2xl border border-neutral-200/70 bg-neutral-50/70 p-3 dark:border-neutral-800 dark:bg-neutral-950/70">
-        <div className="mb-3 flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
-          <span className="font-medium text-neutral-700 dark:text-neutral-200">Anonymous as:</span>
-          <span className="rounded-full bg-white px-2.5 py-1 text-xs font-medium dark:bg-neutral-900">{identity}</span>
+      <div className="mt-5">
+
+  {!isComposerOpen ? (
+    <button
+      onClick={() => setIsComposerOpen(true)}
+      className="flex w-full items-center justify-between rounded-2xl border border-neutral-200 bg-neutral-50 px-5 py-4 transition hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:bg-neutral-800"
+    >
+      <div className="flex items-center gap-3">
+
+        <img
+          src={generateAvatar(identity)}
+          className="h-10 w-10 rounded-full"
+        />
+
+        <div className="text-left">
+
+          <p className="text-sm font-medium">
+            {identity}
+          </p>
+
+          <p className="text-sm text-neutral-500">
+            Share your thoughts...
+          </p>
+
         </div>
-        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="What’s on your mind?" rows={4} className="w-full rounded-xl border border-neutral-200 bg-white px-3 py-3 text-sm outline-none ring-0 transition focus:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900" />
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
-            <button type="button" className="rounded-full border border-neutral-200 bg-white p-2 transition hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900">
-              <Smile size={15} />
-            </button>
-            <span>Markdown support enabled</span>
-          </div>
-          <div className="flex items-center gap-2">
-            {replyTo ? <button onClick={() => setReplyTo(null)} className="rounded-full border border-neutral-200 px-3 py-2 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">Cancel reply</button> : null}
-            <motion.button whileTap={{ scale: 0.97 }} onClick={() => void submitComment()} disabled={isPosting || !draft.trim()} className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-black">
-              {isPosting ? <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-current" /> : <Send size={15} />}
-              {isPosting ? "Posting..." : "Comment"}
-            </motion.button>
-          </div>
-        </div>
-        {status ? <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{status}</p> : null}
+
       </div>
+
+      <MessageCircle
+        size={18}
+        className="text-neutral-500"
+      />
+
+    </button>
+  ) : (
+    <AnimatePresence>
+
+      <motion.div
+        initial={{
+          opacity: 0,
+          height: 0
+        }}
+        animate={{
+          opacity: 1,
+          height: "auto"
+        }}
+        exit={{
+          opacity: 0,
+          height: 0
+        }}
+        className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-950"
+      >
+
+        <div className="mb-4 flex items-center gap-3">
+
+          <img
+            src={generateAvatar(identity)}
+            className="h-10 w-10 rounded-full"
+          />
+
+          <div>
+
+            <p className="font-medium">
+              {identity}
+            </p>
+
+            <p className="text-xs text-neutral-500">
+              Anonymous developer
+            </p>
+
+          </div>
+
+        </div>
+
+        <textarea
+          rows={5}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="What's on your mind?"
+          className="w-full resize-none rounded-xl border border-neutral-200 bg-white p-4 text-sm outline-none transition focus:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900"
+        />
+
+        <div className="mt-4 flex justify-end gap-2">
+
+          <button
+            onClick={() => {
+              setIsComposerOpen(false);
+              setReplyTo(null);
+            }}
+            className="rounded-full px-4 py-2 text-sm text-neutral-500"
+          >
+            Cancel
+          </button>
+
+          <button
+            onClick={() => {
+              void submitComment();
+              setIsComposerOpen(false);
+            }}
+            disabled={!draft.trim()}
+            className="rounded-full bg-black px-5 py-2 text-sm font-medium text-white dark:bg-white dark:text-black"
+          >
+            Comment
+          </button>
+
+        </div>
+
+      </motion.div>
+
+    </AnimatePresence>
+  )}
+
+</div>
 
       <div className="mt-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-2 py-1 dark:border-neutral-800 dark:bg-neutral-950">
@@ -434,8 +528,20 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
                     <p className="text-xs text-neutral-500 dark:text-neutral-400">{formatTime(comment.createdAt)}</p>
                   </div>
                   <div className="flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-100 px-2 py-1 text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
-                    <Sparkles size={12} />
-                    {comment.score} points
+                   <span className="font-medium text-neutral-900 dark:text-white">
+        {comment.username}
+    </span>
+
+    <span>•</span>
+
+    <span>{formatTime(comment.createdAt)}</span>
+
+    {comment.score > 0 && (
+        <>
+            <span>•</span>
+            <span>{comment.score} upvotes</span>
+        </>
+    )}
                   </div>
                 </div>
                 <div className="prose prose-sm mt-3 max-w-none break-words text-neutral-700 dark:prose-invert dark:text-neutral-300">
