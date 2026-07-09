@@ -22,9 +22,9 @@ type CommentSort = "newest" | "top" | "oldest";
 
 type CommentSystemProps = {
   slug: string;
-  initialComments: CommentNode[];
-  initialUpvotes: number;
-  initialDownvotes: number;
+  initialComments?: CommentNode[];
+  initialUpvotes?: number;
+  initialDownvotes?: number;
 };
 
 type LocalComment = CommentNode & {
@@ -129,7 +129,7 @@ function updateCommentScore(nodes: LocalComment[], commentId: string, previousTy
 }
 
 export function CommentSystem({ slug, initialComments, initialUpvotes, initialDownvotes }: CommentSystemProps) {
-  const [comments, setComments] = useState<LocalComment[]>(() => initialComments.map((comment) => ({ ...comment, replies: comment.replies ?? [], localVote: null })));
+  const [comments, setComments] = useState<LocalComment[]>(() => (initialComments ?? []).map((comment) => ({ ...comment, replies: comment.replies ?? [], localVote: null })));
   const [draft, setDraft] = useState("");
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<CommentSort>("newest");
@@ -138,8 +138,8 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
   const [identity, setIdentity] = useState("Shadow Falcon");
   const [visitorId, setVisitorId] = useState<string | null>(null);
   const [voteState, setVoteState] = useState<Record<string, VoteType>>({});
-  const [upvotes, setUpvotes] = useState(initialUpvotes);
-  const [downvotes, setDownvotes] = useState(initialDownvotes);
+  const [upvotes, setUpvotes] = useState(initialUpvotes ?? 0);
+  const [downvotes, setDownvotes] = useState(initialDownvotes ?? 0);
 
   useEffect(() => {
     const nextIdentity = generateIdentity();

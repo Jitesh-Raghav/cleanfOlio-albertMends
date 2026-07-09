@@ -1,13 +1,12 @@
 import { getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import { CommentSystem } from "@/components/blog/comment-system";
-import { getBlogInteractions } from "@/lib/blog-interactions";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-export const dynamic = "force-dynamic";
+// Keep this page static; comments are loaded client-side by the CommentSystem.
 
 export async function generateMetadata({
   params,
@@ -63,15 +62,7 @@ export default async function Blog({
     notFound();
   }
 
-  let interactions;
-  try {
-    interactions = await getBlogInteractions(params.slug);
-  } catch (err) {
-    // Avoid crashing the Server Component render in production.
-    // Log and continue with an empty interactions state.
-    console.error("getBlogInteractions failed:", err);
-    interactions = { comments: [], upvotes: 0, downvotes: 0 };
-  }
+  // Comments will be loaded on the client by the CommentSystem component.
 
   return (
     <section id="blog">
@@ -112,12 +103,7 @@ export default async function Blog({
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
 
-      <CommentSystem
-        slug={params.slug}
-        initialComments={interactions.comments}
-        initialUpvotes={interactions.upvotes}
-        initialDownvotes={interactions.downvotes}
-      />
+      <CommentSystem slug={params.slug} />
     </section>
   );
 }
