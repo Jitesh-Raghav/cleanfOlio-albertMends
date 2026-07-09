@@ -105,6 +105,10 @@ function removePendingComment(nodes: LocalComment[], targetId: string): LocalCom
   });
 }
 
+function createLocalComments(comments: CommentNode[]) {
+  return comments.map((comment) => ({ ...comment, replies: comment.replies ?? [], localVote: null }));
+}
+
 function updateCommentScore(nodes: LocalComment[], commentId: string, previousType: VoteType, nextType: VoteType): LocalComment[] {
   return nodes.map((node) => {
     if (node.id === commentId) {
@@ -156,9 +160,11 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
         const response = await fetch(`/api/comments?slug=${encodeURIComponent(slug)}`, { cache: "no-store" });
         if (!response.ok || cancelled) return;
         const data = await response.json();
-        setComments(data.comments.map((comment: CommentNode) => ({ ...comment, replies: comment.replies ?? [], localVote: null })));
-        setUpvotes(data.upvotes ?? 0);
-        setDownvotes(data.downvotes ?? 0);
+        if (Array.isArray(data.comments)) {
+          setComments(createLocalComments(data.comments));
+          setUpvotes(data.upvotes ?? 0);
+          setDownvotes(data.downvotes ?? 0);
+        }
       } catch {
         // keep the currently rendered comments if the refresh fails
       }
@@ -241,10 +247,20 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
       setStatus("Comment posted.");
       const nextResponse = await fetch(`/api/comments?slug=${encodeURIComponent(slug)}`, { cache: "no-store" });
       const nextData = await nextResponse.json();
-      if (nextResponse.ok) {
-        setComments(nextData.comments.map((comment: CommentNode) => ({ ...comment, replies: comment.replies ?? [], localVote: null })));
-        setUpvotes(nextData.upvotes ?? 0);
-        setDownvotes(nextData.downvotes ?? 0);
+
+      if (nextResponse.ok && Array.isArray(nextData.comments) && nextData.comments.length > 0) {
+        setComments(createLocalComments(nextData.comments));
+        setUpvotes(nextData.upvotes ?? data?.state?.upvotes ?? upvotes);
+        setDownvotes(nextData.downvotes ?? data?.state?.downvotes ?? downvotes);
+      } else if (data?.comment) {
+        // Preserve the posted comment if refreshing persisted comments fails.
+        setComments((prev) => {
+          const comment = { ...data.comment, replies: data.comment.replies ?? [], localVote: null };
+          return addCommentToTree(removePendingComment(prev, optimisticId), data.comment.replyTo ?? null, comment);
+        });
+
+        setUpvotes(data.state?.upvotes ?? upvotes);
+        setDownvotes(data.state?.downvotes ?? downvotes);
       }
     } catch {
       setComments((prev) => removePendingComment(prev, optimisticId));

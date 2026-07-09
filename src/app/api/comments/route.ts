@@ -9,13 +9,17 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Missing slug" }, { status: 400 });
   }
 
-  const state = await getBlogInteractions(slug);
-  return NextResponse.json({
-    slug,
-    comments: state.comments,
-    upvotes: state.upvotes,
-    downvotes: state.downvotes,
-  });
+  try {
+    const state = await getBlogInteractions(slug);
+    return NextResponse.json({
+      slug,
+      comments: state.comments,
+      upvotes: state.upvotes,
+      downvotes: state.downvotes,
+    });
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to retrieve comments" }, { status: 503 });
+  }
 }
 
 export async function POST(request: Request) {

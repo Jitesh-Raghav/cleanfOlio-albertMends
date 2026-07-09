@@ -133,13 +133,15 @@ async function getStoredState(slug: string): Promise<BlogInteractionState> {
         downvotes,
         comments,
       };
-    } catch {
-      // fall back to the JSON file store below
+    } catch (error) {
+      if (!useFallbackStore) {
+        throw new Error(`Redis read failed and fallback disabled: ${error instanceof Error ? error.message : String(error)}`);
+      }
     }
   }
 
   if (!useFallbackStore) {
-    return createDefaultState();
+    throw new Error("Persistent comments store unavailable");
   }
 
   const store = await readFallbackStore();
@@ -157,9 +159,15 @@ async function saveStoredState(slug: string, state: BlogInteractionState) {
         redis.set(`article:${slug}:votes`, { upvotes: state.upvotes, downvotes: state.downvotes }),
       ]);
       return;
-    } catch {
-      // continue to the fallback store
+    } catch (error) {
+      if (!useFallbackStore) {
+        throw new Error(`Redis write failed and fallback disabled: ${error instanceof Error ? error.message : String(error)}`);
+      }
     }
+  }
+
+  if (!useFallbackStore) {
+    throw new Error("Persistent comments store unavailable");
   }
 
   const store = await readFallbackStore();
@@ -167,7 +175,11 @@ async function saveStoredState(slug: string, state: BlogInteractionState) {
     ...state,
     comments: normalizeComments(state.comments ?? []),
   };
-  await writeFallbackStore(store);
+  try {
+    await writeFallbackStore(store);
+  } catch (error) {
+    throw new Error(`Fallback write failed: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 
 function findComment(comments: CommentNode[], commentId: string): CommentNode | null {
