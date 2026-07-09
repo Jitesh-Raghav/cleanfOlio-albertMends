@@ -118,6 +118,47 @@ export default function Page() {
           ))}
         </div>
       </section>
+      <section id="blog-cta">
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <div className="group relative overflow-hidden rounded-[2rem] border border-neutral-200/70 bg-white/90 px-6 py-7 shadow-[0_20px_80px_rgba(15,23,42,0.06)] backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-white dark:border-white/10 dark:bg-black/5 dark:text-white dark:hover:bg-slate-900/10 sm:px-8 sm:py-8">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.14),_transparent_50%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div className="flex flex-col gap-4">
+              <div className="max-w-2xl">
+                <p className="text-xs uppercase tracking-[0.32em] text-slate-500 dark:text-slate-400">
+                  Featured writing
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                  Engineering Notes
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
+                  Thoughts on distributed systems, backend architecture, AI, and software engineering craft.
+                </p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-[max-content_1fr] sm:items-center sm:gap-6">
+                <div className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-semibold">34</span>
+                  </span>
+                  <span>Articles • Updated Weekly</span>
+                </div>
+                <div>
+                  <Link
+                    href="/blog"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-950 transition-all duration-200 hover:text-slate-700 dark:text-white dark:hover:text-slate-200"
+                  >
+                    Read all articles
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </BlurFade>
+      </section>
+
+
+
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>

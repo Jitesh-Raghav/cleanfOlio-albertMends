@@ -445,9 +445,9 @@ export function CommentSystem({ slug, initialComments, initialUpvotes, initialDo
                   <button onClick={() => setReplyTo(comment.id)} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800">
                     <Reply size={14} /> Reply
                   </button>
-                  <button className="inline-flex items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800">
+                  {/* <button className="inline-flex items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 text-neutral-600 transition hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800">
                     <Copy size={14} /> Copy link
-                  </button>
+                  </button> */}
                   <motion.button whileTap={{ scale: 0.96 }} onClick={() => void toggleCommentVote(comment.id, "up")} className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1.5 transition", voteState[comment.id] === "up" ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "border-neutral-200 text-neutral-600 hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800")}> 
                     <ArrowBigUp size={14} /> Upvote
                   </motion.button>
