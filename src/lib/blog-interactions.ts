@@ -34,6 +34,8 @@ const storePath = path.join(process.cwd(), "src", "data", "blog-interactions.jso
 const FALLBACK_RATE_LIMITS = new Map<string, { count: number; resetAt: number }>();
 const COMMENT_RATE_LIMIT_MAX = 5;
 const COMMENT_RATE_LIMIT_WINDOW_SECONDS = 60 * 60;
+const isVercel = process.env.VERCEL === "1";
+const useFallbackStore = !isVercel;
 
 function getRedisClient() {
   const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -84,6 +86,10 @@ async function readFallbackStore(): Promise<BlogInteractionsStore> {
     const raw = await fs.readFile(storePath, "utf-8");
     return JSON.parse(raw) as BlogInteractionsStore;
   } catch {
+    if (!useFallbackStore) {
+      return {};
+    }
+
     await fs.mkdir(path.dirname(storePath), { recursive: true });
     await fs.writeFile(storePath, JSON.stringify({}, null, 2));
     return {};
@@ -91,6 +97,10 @@ async function readFallbackStore(): Promise<BlogInteractionsStore> {
 }
 
 async function writeFallbackStore(store: BlogInteractionsStore) {
+  if (!useFallbackStore) {
+    return;
+  }
+
   await fs.mkdir(path.dirname(storePath), { recursive: true });
   await fs.writeFile(storePath, JSON.stringify(store, null, 2));
 }
@@ -117,6 +127,10 @@ async function getStoredState(slug: string): Promise<BlogInteractionState> {
     } catch {
       // fall back to the JSON file store below
     }
+  }
+
+  if (!useFallbackStore) {
+    return createDefaultState();
   }
 
   const store = await readFallbackStore();
