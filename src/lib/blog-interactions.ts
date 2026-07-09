@@ -120,13 +120,32 @@ async function getStoredState(slug: string): Promise<BlogInteractionState> {
   if (redis) {
     try {
       const [commentsRaw, articleVotesRaw] = await Promise.all([
-        redis.get<string | null>(`comments:${slug}`),
-        redis.get<{ upvotes?: number; downvotes?: number } | null>(`article:${slug}:votes`),
+        redis.get<any>(`comments:${slug}`),
+        redis.get<any>(`article:${slug}:votes`),
       ]);
 
-      const comments = normalizeComments((commentsRaw ? JSON.parse(commentsRaw) : []) as CommentNode[]);
-      const upvotes = articleVotesRaw?.upvotes ?? 0;
-      const downvotes = articleVotesRaw?.downvotes ?? 0;
+      let comments: CommentNode[] = [];
+      if (commentsRaw) {
+        if (typeof commentsRaw === "string") {
+          comments = normalizeComments(JSON.parse(commentsRaw) as CommentNode[]);
+        } else if (Array.isArray(commentsRaw)) {
+          comments = normalizeComments(commentsRaw as CommentNode[]);
+        } else if (typeof commentsRaw === "object") {
+          comments = normalizeComments(commentsRaw as CommentNode[]);
+        }
+      }
+
+      let articleVoteState: { upvotes?: number; downvotes?: number } | null = null;
+      if (articleVotesRaw) {
+        if (typeof articleVotesRaw === "string") {
+          articleVoteState = JSON.parse(articleVotesRaw);
+        } else if (typeof articleVotesRaw === "object") {
+          articleVoteState = articleVotesRaw;
+        }
+      }
+
+      const upvotes = articleVoteState?.upvotes ?? 0;
+      const downvotes = articleVoteState?.downvotes ?? 0;
 
       return {
         upvotes,
@@ -156,7 +175,7 @@ async function saveStoredState(slug: string, state: BlogInteractionState) {
     try {
       await Promise.all([
         redis.set(`comments:${slug}`, JSON.stringify(state.comments)),
-        redis.set(`article:${slug}:votes`, { upvotes: state.upvotes, downvotes: state.downvotes }),
+        redis.set(`article:${slug}:votes`, JSON.stringify({ upvotes: state.upvotes, downvotes: state.downvotes })),
       ]);
       return;
     } catch (error) {
