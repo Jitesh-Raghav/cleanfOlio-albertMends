@@ -258,7 +258,7 @@ export const DATA = {
 
     {
       title: "NotMedium",
-      href: "https://notmedium.blog",
+      href: "https://notmedium-self.vercel.app/",
       dates: "June 2025",
       active: true,
       description:
@@ -274,7 +274,7 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "https://notmedium.blog",
+          href: "https://notmedium-self.vercel.app/",
           icon: <Icons.globe className="size-3" />,
         },
         {
