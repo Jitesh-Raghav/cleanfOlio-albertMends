@@ -1,0 +1,240 @@
+---
+title: "I Thought Auto Mode Was Just 'Skip Permissions.' I Was Wrong."
+publishedAt: "2026-07-18"
+summary: "After reading Anthropic's engineering blog on Claude Code's Auto Mode, I realized the interesting problem wasn't AI. It was human psychology."
+---
+
+Every now and then, I come across an engineering blog that completely changes how I look at a product.
+
+This week, it was Anthropic's article on how they built **Claude Code Auto Mode**. :contentReference[oaicite:0]{index=0}
+
+At first, I assumed Auto Mode was simple.
+
+Instead of asking:
+
+> "Can I run this command?"
+
+Claude would just...
+
+Run it.
+
+That sounded like nothing more than a fancy **"Skip permissions"** button.
+
+I couldn't have been more wrong.
+
+---
+
+## The Real Problem Wasn't AI
+
+It was people.
+
+Anthropic mentioned that Claude Code users approve **93% of permission prompts**. :contentReference[oaicite:1]{index=1}
+
+Think about that for a second.
+
+If you click **Approve** 50 times during a coding session...
+
+Are you really reading the 51st prompt?
+
+Probably not.
+
+You stop evaluating.
+
+You start clicking.
+
+Psychologists have a name for this.
+
+**Approval fatigue.**
+
+Ironically, too many security prompts can make a system *less* secure.
+
+That immediately reminded me of browser cookie popups.
+
+Everyone clicks **Accept**.
+
+Not because they understand them.
+
+Because they want them to disappear.
+
+---
+
+## The Obvious Solution Is Also the Dangerous One
+
+If users approve almost everything...
+
+Why not remove permissions entirely?
+
+That's exactly what Claude Code already supported.
+
+```
+--dangerously-skip-permissions
+```
+
+Fast?
+
+Absolutely.
+
+Safe?
+
+Not even close.
+
+Imagine asking Claude:
+
+> "Clean up my Git branches."
+
+A slightly overeager agent might decide:
+
+```
+Delete local branches.
+
+Delete remote branches too.
+
+Force push.
+
+Done.
+```
+
+Technically...
+
+It solved the problem.
+
+Practically...
+
+It might have ruined your team's day.
+
+---
+
+## The Part I Found Brilliant
+
+Anthropic didn't try to make the model smarter first.
+
+They added another layer of judgment.
+
+Before Claude executes risky actions...
+
+Another model quietly asks:
+
+> "Did the user actually authorize this?"
+
+Not:
+
+> "Does this command make sense?"
+
+But:
+
+> "Is this really what the human intended?"
+
+That distinction feels subtle.
+
+It's actually huge.
+
+---
+
+## Intent Is Harder Than Intelligence
+
+Humans rarely give perfect instructions.
+
+We say things like:
+
+> "Clean this up."
+
+> "Delete the old ones."
+
+> "Cancel my job."
+
+To us...
+
+The missing context feels obvious.
+
+To an AI...
+
+It isn't.
+
+Should it delete:
+
+- Local branches?
+- Remote branches?
+- Shared resources?
+- Production jobs?
+
+The safest answer is often...
+
+"Ask."
+
+Auto Mode tries to avoid asking unless it truly needs to.
+
+---
+
+## AI Doesn't Need More Freedom
+
+This article reminded me of something I keep noticing.
+
+The challenge isn't making AI more capable.
+
+Models are already incredibly capable.
+
+The challenge is deciding **when they shouldn't act.**
+
+Sometimes...
+
+Doing nothing is the safest decision.
+
+That's surprisingly difficult for an assistant that's designed to be helpful.
+
+---
+
+## The Engineering I Appreciate Most
+
+What impressed me wasn't a clever algorithm.
+
+It was restraint.
+
+Instead of assuming:
+
+> "The model will always make good decisions."
+
+Anthropic assumed:
+
+> "The model might genuinely misunderstand the user's intent."
+
+So they built systems around that possibility.
+
+To me...
+
+That's what good engineering looks like.
+
+Not blind confidence.
+
+Thoughtful guardrails.
+
+---
+
+## My Biggest Takeaway
+
+When I first started learning software engineering, I thought great systems were built by making things faster.
+
+Lately, I'm realizing they're often built by making fewer bad decisions.
+
+Sometimes...
+
+The smartest system isn't the one that can do the most.
+
+It's the one that knows when to stop.
+
+---
+
+## Final Thoughts
+
+Reading engineering blogs like this reminds me why I enjoy software engineering so much.
+
+The interesting problems are rarely the obvious ones.
+
+Auto Mode wasn't about removing a button.
+
+It was about balancing autonomy, safety, human behavior, and trust.
+
+That's a much harder problem.
+
+And, in my opinion...
+
+A much more interesting one.
