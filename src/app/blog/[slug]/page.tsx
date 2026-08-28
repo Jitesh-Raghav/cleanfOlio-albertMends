@@ -1,12 +1,16 @@
-import { getPost } from "@/data/blog";
+import { getBlogPosts, getPost, getPostMetadata } from "@/data/blog";
 import { DATA } from "@/data/resume";
-import { CommentSystem } from "@/components/blog/comment-system";
+import { LazyCommentSystem } from "@/components/blog/comment-system-lazy";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 // Keep this page static; comments are loaded client-side by the CommentSystem.
+
+export function generateStaticParams() {
+  return getBlogPosts().map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -15,7 +19,7 @@ export async function generateMetadata({
     slug: string;
   };
 }): Promise<Metadata | undefined> {
-  let post = await getPost(params.slug);
+  const post = getPostMetadata(params.slug);
 
   let {
     title,
@@ -103,7 +107,7 @@ export default async function Blog({
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
 
-      <CommentSystem slug={params.slug} />
+      <LazyCommentSystem slug={params.slug} />
     </section>
   );
 }
