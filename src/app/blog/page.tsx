@@ -35,7 +35,6 @@ export default async function BlogPage() {
           <Link
             className="flex flex-col space-y-1 mb-4"
             href={`/blog/${post.slug}`}
-            prefetch={false}
             key={post.slug}
           >
             <div className="w-full flex flex-col">
