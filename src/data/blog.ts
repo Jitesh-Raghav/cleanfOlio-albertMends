@@ -14,24 +14,24 @@ type Metadata = {
   image?: string;
 };
 
+const markdownProcessor = unified()
+  .use(remarkParse)
+  .use(remarkRehype)
+  .use(rehypePrettyCode, {
+    theme: {
+      light: "min-light",
+      dark: "min-dark",
+    },
+    keepBackground: false,
+  })
+  .use(rehypeStringify);
+
 function getMDXFiles(dir: string) {
   return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
 }
 
 export async function markdownToHTML(markdown: string) {
-  const p = await unified()
-    .use(remarkParse)
-    .use(remarkRehype)
-    .use(rehypePrettyCode, {
-      // https://rehype-pretty.pages.dev/#usage
-      theme: {
-        light: "min-light",
-        dark: "min-dark",
-      },
-      keepBackground: false,
-    })
-    .use(rehypeStringify)
-    .process(markdown);
+  const p = await markdownProcessor.process(markdown);
 
   return p.toString();
 }

@@ -72,5 +72,10 @@
     "upvotes": 5,
     "downvotes": 0,
     "comments": []
+  },
+  "payment-idempotency": {
+    "upvotes": 1,
+    "downvotes": 0,
+    "comments": []
   }
 }
