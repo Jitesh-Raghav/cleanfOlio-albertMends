@@ -100,9 +100,22 @@
       -webkit-backdrop-filter: blur(1.15px) saturate(115%);
       background: rgb(255 255 255 / 0.01);
       filter: url(#glass-distortion);
-      -webkit-filter: url(#glass-distortion);
       overflow: hidden;
       isolation: isolate;
+    }
+
+    /* iOS WebKit cannot reliably combine SVG displacement with backdrop-filter. */
+    @supports (-webkit-touch-callout: none) {
+      .liquid-glass-effect {
+        filter: none;
+        -webkit-backdrop-filter: blur(12px) saturate(150%);
+        backdrop-filter: blur(12px) saturate(150%);
+        background: rgb(255 255 255 / 0.08);
+      }
+
+      .dark .liquid-glass-effect {
+        background: rgb(0 0 0 / 0.18);
+      }
     }
 
     .liquid-glass-tint {
