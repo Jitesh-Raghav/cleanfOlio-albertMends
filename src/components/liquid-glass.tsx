@@ -48,8 +48,8 @@ export function LiquidGlassFilters() {
         />
         <feDisplacementMap
           in="SourceGraphic"
-          in2="softMap"
-          scale="55"
+          in2="turbulence"
+          scale="130"
           xChannelSelector="R"
           yChannelSelector="G"
         />

@@ -14,11 +14,10 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto mb-4 flex origin-bottom h-full max-h-14">
+    <div className="navbar-shell pointer-events-none fixed bottom-4 left-1/2 z-[1000] flex h-16 w-max -translate-x-1/2">
       <LiquidGlassFilters />
-      <div className="liquid-glass-fade fixed bottom-0 inset-x-0 h-20 w-full [-webkit-mask-image:linear-gradient(to_top,black,transparent)] [mask-image:linear-gradient(to_top,black,transparent)]" />
-      <LiquidGlass className="pointer-events-auto relative z-50 mx-auto min-h-full h-full transform-gpu">
-        <Dock className="mx-auto flex min-h-full h-full w-max items-center border-0 bg-transparent px-1 shadow-none">
+      <LiquidGlass className="pointer-events-auto relative z-50 mx-auto h-full w-max transform-gpu">
+        <Dock className="mx-auto flex h-full w-max items-center justify-center border-0 bg-transparent px-2 shadow-none">
         {DATA.navbar.map((item) => (
           <DockIcon key={item.href}>
             <Tooltip>
