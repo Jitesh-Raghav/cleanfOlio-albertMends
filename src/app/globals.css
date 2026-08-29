@@ -100,20 +100,9 @@
       -webkit-backdrop-filter: blur(1.15px) saturate(115%);
       background: rgb(255 255 255 / 0.01);
       filter: url(#glass-distortion);
+      -webkit-filter: url(#glass-distortion);
       overflow: hidden;
       isolation: isolate;
-    }
-
-    /* WebKit can drop backdrop rendering when combined with an SVG filter. */
-    @supports (-webkit-touch-callout: none) {
-      .liquid-glass-effect {
-        filter: none;
-        background: rgb(255 255 255 / 0.01);
-      }
-
-      .dark .liquid-glass-effect {
-        background: rgb(0 0 0 / 0.01);
-      }
     }
 
     .liquid-glass-tint {
