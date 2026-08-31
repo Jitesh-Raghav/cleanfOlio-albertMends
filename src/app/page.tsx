@@ -285,11 +285,10 @@ export default function Page() {
                   Certifications
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  I love skilling up 
+                 Never really done learning
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                I am passionate about skill enhancement and constantly seek to learn new technologies. I have completed numerous certifications in Java, Spring Boot, React, and JavaScript, demonstrating my commitment to staying current in the fast-evolving tech landscape. Some of them are listed below.
-                </p>
+                Always picking up something new. Keeps things interesting. </p>
               </div>
             </div>
           </BlurFade>
