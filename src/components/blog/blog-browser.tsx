@@ -185,7 +185,11 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                       <button
                         key={page}
                         type="button"
-                        onClick={() => setCurrentPage(page)}
+                        onClick={() => {
+                          if (typeof page === "number") {
+                            setCurrentPage(page);
+                          }
+                        }}
                         className={[
                           "flex h-7 w-7 items-center justify-center rounded-md border text-xs font-medium transition-colors",
                           isActive
