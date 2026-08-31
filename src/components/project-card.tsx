@@ -1,3 +1,5 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -10,6 +12,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
+import { useEffect, useRef } from "react";
 
 interface Props {
   title: string;
@@ -40,6 +43,33 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement || !video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void videoElement.play().catch(() => {
+            // Autoplay can still be blocked by browser policies.
+          });
+        } else {
+          videoElement.pause();
+        }
+      },
+      { threshold: 0.25, rootMargin: "100px 0px" }
+    );
+
+    observer.observe(videoElement);
+
+    return () => {
+      observer.disconnect();
+      videoElement.pause();
+    };
+  }, [video]);
+
   return (
     <Card
       className={
@@ -52,11 +82,12 @@ export function ProjectCard({
       >
         {video && (
           <video
+            ref={videoRef}
             src={video}
-            autoPlay
             loop
             muted
             playsInline
+            preload="none"
             className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
           />
         )}

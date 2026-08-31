@@ -1,5 +1,5 @@
+import { BlogBrowser } from "@/components/blog/blog-browser";
 import { getBlogPosts } from "@/data/blog";
-import Link from "next/link";
 
 export const metadata = {
   title: "Blog",
@@ -17,34 +17,31 @@ export const metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await getBlogPosts();
+  const posts = (await getBlogPosts()).sort(
+    (a, b) => {
+      if (Boolean(a.metadata.pinned) !== Boolean(b.metadata.pinned)) {
+        return a.metadata.pinned ? -1 : 1;
+      }
+
+      return (
+        new Date(b.metadata.publishedAt).getTime() -
+        new Date(a.metadata.publishedAt).getTime()
+      );
+    }
+  );
 
   return (
-    <section>
-      <h1 className="font-medium text-2xl mb-8 tracking-tighter">Blog</h1>
-      {posts
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1;
-          }
-          return 1;
-        })
-        .map((post) => (
-          <Link
-            className="flex flex-col space-y-1 mb-4"
-            href={`/blog/${post.slug}`}
-            key={post.slug}
-          >
-            <div className="w-full flex flex-col">
-              <p className="tracking-tight">{post.metadata.title}</p>
-              <p className="h-6 text-xs text-muted-foreground">
-                {post.metadata.publishedAt}
-              </p>
-            </div>
-          </Link>
-        ))}
+    <section className="space-y-8">
+      <div>
+        <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+          Engineering notes
+        </p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">Blog</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Practical notes on backend systems, AI, and software engineering.
+        </p>
+      </div>
+      <BlogBrowser posts={posts} />
     </section>
   );
 }

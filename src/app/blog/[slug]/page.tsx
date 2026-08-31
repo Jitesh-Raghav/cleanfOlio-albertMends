@@ -1,11 +1,10 @@
 import { getBlogPosts, getPost, getPostMetadata } from "@/data/blog";
 import { DATA } from "@/data/resume";
-import { LazyCommentSystem } from "@/components/blog/comment-system-lazy";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-
+//import { LazyCommentSystem } from "@/components/blog/comment-system-lazy";
 // Keep this page static; comments are loaded client-side by the CommentSystem.
 
 export function generateStaticParams() {
@@ -13,6 +12,7 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+export const dynamic = "force-static";
 
 export async function generateMetadata({
   params,
@@ -101,6 +101,8 @@ export default async function Blog({
         <Suspense fallback={<p className="h-5" />}>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
             {formatDate(post.metadata.publishedAt)}
+            <span className="mx-2">•</span>
+            {post.metadata.readingTime}
           </p>
         </Suspense>
       </div>
@@ -108,8 +110,7 @@ export default async function Blog({
         className="prose dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
-
-      <LazyCommentSystem slug={params.slug} />
+{/* <LazyCommentSystem slug={params.slug} /> */}
     </section>
   );
 }

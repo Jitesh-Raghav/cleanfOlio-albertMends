@@ -33,6 +33,12 @@
       --ring: 0 0% 3.9%;
 
       --radius: 0.5rem;
+
+      --gitmap-empty: #ebedf0;
+      --gitmap-level-1: #9be9a8;
+      --gitmap-level-2: #40c463;
+      --gitmap-level-3: #30a14e;
+      --gitmap-level-4: #216e39;
     }
 
     .dark {
@@ -63,6 +69,12 @@
       --border: 0 0% 14.9%;
       --input: 0 0% 14.9%;
       --ring: 0 0% 83.1%;
+
+      --gitmap-empty: #161b22;
+      --gitmap-level-1: #0e4429;
+      --gitmap-level-2: #006d32;
+      --gitmap-level-3: #26a641;
+      --gitmap-level-4: #39d353;
     }
   }
 

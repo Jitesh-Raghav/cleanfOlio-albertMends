@@ -75,7 +75,7 @@ export const DATA = {
       },
       Resume: {
         name: "Jitesh Resume",
-        url: "https://drive.google.com/file/d/1Kz4zgP-2aWpW3tvALQ_KFwHlOWd0iTtD/view?usp=sharing",
+        url: "https://drive.google.com/file/d/1172j1E3gcX6OI6XzUx2gIAOuX9bx7VUF/view?usp=sharing",
         icon: Icons.Resume,
         navbar: true,
       },
@@ -258,6 +258,37 @@ export const DATA = {
         "/prep.mp4",
     },
 
+     {
+      title: "KwikReels",
+      href: "https://kwik-reels.vercel.app",
+      dates: "April 2025 - May 2025",
+      active: true,
+      description:
+        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+      technologies: [
+        "Next.js",  
+        "Typescript",
+        "Tailwind CSS", 
+        "Inngest",
+        "Firebase",
+        "ConvexDb",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://kwik-reels.vercel.app",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/BigYikes.js",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+       image: "",
+      video:
+        "/kwik.mp4",
+    },
     {
       title: "NotMedium",
       href: "https://notmedium-self.vercel.app/",
@@ -289,37 +320,39 @@ export const DATA = {
       video:
         "",
     },
-    {
-      title: "Memic",
-      href: "https://memic-five.vercel.app",
-      dates: "July 2025",
+     {
+      title: "Drawscribe.io",
+      href: "https://drawscribe-io.vercel.app/",
+      dates: "Aug 2024 - Oct 2024",
       active: true,
       description:
-        "An open-source tool for creating viral memes with the help of thousands of trending meme templates from all over the internet.",
-      technologies: [
-        "Next.js",  
-        "Typescript",
-        "Tailwind CSS", 
-        "React Motion",
-        "Zustand",
-        "HTML5Canvas",
+     "Drawscribe.io is an interactive drawing and guessing game built with WebSocket, Spring Boot, and React, offering real-time multiplayer fun for users to showcase creativity and guessing skills.",
+        technologies: [
+        "Spring Boot",
+        "React",
+        "Tailwind CSS",
+        "Web Sockets",
+        "Howler.js",
+       "DiceBear",
+        "Fabric.js"
       ],
       links: [
         {
           type: "Website",
-          href: "https://memic-five.vercel.app",
+          href: "https://drawscribe-io.vercel.app/",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
-          href: "https://github.com/Jitesh-Raghav/memic",
+          href: "https://github.com/Jitesh-Raghav/DrawScribe.io",
           icon: <Icons.github className="size-3" />,
         },
       ],
-       image: "/memdk.PNG",
+      image: "",
       video:
-        "",
+        "/draw.mp4",
     },
+   
    
     {
       title: "CramIt",
@@ -385,35 +418,35 @@ export const DATA = {
         "/goro.mp4",
     },
     {
-      title: "KwikReels",
-      href: "https://kwik-reels.vercel.app",
-      dates: "April 2025 - May 2025",
+      title: "Memic",
+      href: "https://memic-five.vercel.app",
+      dates: "July 2025",
       active: true,
       description:
-        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+        "An open-source tool for creating viral memes with the help of thousands of trending meme templates from all over the internet.",
       technologies: [
         "Next.js",  
         "Typescript",
         "Tailwind CSS", 
-        "Inngest",
-        "Firebase",
-        "ConvexDb",
+        "React Motion",
+        "Zustand",
+        "HTML5Canvas",
       ],
       links: [
         {
           type: "Website",
-          href: "https://kwik-reels.vercel.app",
+          href: "https://memic-five.vercel.app",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
-          href: "https://github.com/Jitesh-Raghav/BigYikes.js",
+          href: "https://github.com/Jitesh-Raghav/memic",
           icon: <Icons.github className="size-3" />,
         },
       ],
-       image: "",
+       image: "/memdk.PNG",
       video:
-        "/kwik.mp4",
+        "",
     },
     {
       title: "Synos",
@@ -473,38 +506,7 @@ export const DATA = {
       video:
         "/big.mp4",
     },
-    {
-      title: "Drawscribe.io",
-      href: "https://drawscribe-io.vercel.app/",
-      dates: "Aug 2024 - Oct 2024",
-      active: true,
-      description:
-     "Drawscribe.io is an interactive drawing and guessing game built with WebSocket, Spring Boot, and React, offering real-time multiplayer fun for users to showcase creativity and guessing skills.",
-        technologies: [
-        "Spring Boot",
-        "React",
-        "Tailwind CSS",
-        "Web Sockets",
-        "Howler.js",
-       "DiceBear",
-        "Fabric.js"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://drawscribe-io.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/DrawScribe.io",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "/draw.mp4",
-    },
+   
     {
       title: "Chirper-X",
       href: "https://chirper-x.vercel.app/home",

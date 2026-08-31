@@ -3,9 +3,11 @@ import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
+import { GithubActivity } from "@/components/github-activity";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
+import { getBlogPosts } from "@/data/blog";
 
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -29,6 +31,14 @@ export const metadata = {
 
 
 export default function Page() {
+  const recentPosts = getBlogPosts()
+    .sort(
+      (a, b) =>
+        new Date(b.metadata.publishedAt).getTime() -
+        new Date(a.metadata.publishedAt).getTime()
+    )
+    .slice(0, 3);
+
   return (
 
      
@@ -119,61 +129,55 @@ export default function Page() {
         </div>
       </section>
      
-<section id="blog-cta">
-  <BlurFade delay={BLUR_FADE_DELAY * 9}>
-    <Link
-      href="/blog"
-      className="group block overflow-hidden rounded-2xl border border-border/60 bg-card transition-all duration-300 hover:border-border hover:bg-accent/20"
-    >
-      <div className="flex items-center justify-between gap-5 px-5 py-5 sm:px-6 sm:py-6">
-
-        {/* Left */}
-        <div className="min-w-0">
-
-          <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
-            I write here
-          </p>
-
-          <h3 className="mt-1 text-xl font-semibold tracking-tight">
-            Engineering Notes
-          </h3>
-
-          {/* Desktop only */}
-          <p className="mt-2 hidden max-w-md text-sm leading-6 text-muted-foreground sm:block">
-            Backend, distributed systems, AI, Java, system design and a few
-            reflections beyond software.
-          </p>
-
-          <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-
-            <span className="rounded-full border border-border px-2 py-1">
-              34+ Articles
-            </span>
-
-            <span className="hidden sm:inline">
-              Updated regularly
-            </span>
-
+      <section id="blog-cta" className="space-y-5">
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+                I write here
+              </p>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight">
+                Engineering Notes
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Backend, distributed systems, AI, Java, and system design.
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="shrink-0 text-sm font-medium underline-offset-4 hover:underline"
+            >
+              View all <span aria-hidden="true">-&gt;</span>
+            </Link>
           </div>
-
+        </BlurFade>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {recentPosts.map((post, id) => (
+            <BlurFade
+              key={post.slug}
+              delay={BLUR_FADE_DELAY * 10 + id * 0.05}
+            >
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group flex h-full flex-col rounded-lg border border-border/60 p-4 transition-colors hover:border-border hover:bg-accent/20"
+              >
+                <p className="text-xs text-muted-foreground">
+                  {post.metadata.publishedAt}
+                </p>
+                <h3 className="mt-2 line-clamp-3 font-semibold tracking-tight">
+                  {post.metadata.title}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+                  {post.metadata.summary}
+                </p>
+                <span className="mt-auto pt-4 text-sm font-medium">
+                  Read note <span className="transition-transform group-hover:translate-x-1">-&gt;</span>
+                </span>
+              </Link>
+            </BlurFade>
+          ))}
         </div>
-
-        {/* Right */}
-
-        <div className="flex shrink-0 items-center gap-2 text-sm font-medium">
-
-          <span>Read</span>
-
-          <span className="transition-transform duration-300 group-hover:translate-x-1">
-            →
-          </span>
-
-        </div>
-
-      </div>
-    </Link>
-  </BlurFade>
-</section>
+      </section>
 
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-3">
@@ -209,7 +213,7 @@ export default function Page() {
             </div>
           </BlurFade>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
-            {DATA.projects.map((project, id) => (
+            {DATA.projects.slice(0, 6).map((project, id) => (
               <BlurFade
                 key={project.title}
                 delay={BLUR_FADE_DELAY * 12 + id * 0.05}
@@ -228,8 +232,21 @@ export default function Page() {
               </BlurFade>
             ))}
           </div>
+          {DATA.projects.length > 6 && (
+            <div className="flex justify-center">
+              <Link
+                href="/projects"
+                className="rounded-md border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                View more projects
+              </Link>
+            </div>
+          )}
         </div>
       </section>
+      <BlurFade delay={BLUR_FADE_DELAY * 13}>
+        <GithubActivity />
+      </BlurFade>
       <section id="hackathons">
         <div className="space-y-12 w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
@@ -249,7 +266,7 @@ export default function Page() {
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 14}>
             <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-              {DATA.hackathons.map((project, id) => (
+              {DATA.hackathons.slice(0, 4).map((project, id) => (
                 <BlurFade
                   key={project.title + project.dates}
                   delay={BLUR_FADE_DELAY * 15 + id * 0.05}
@@ -266,6 +283,31 @@ export default function Page() {
               ))}
             </ul>
           </BlurFade>
+          {DATA.hackathons.length > 4 && (
+            <details className="group">
+              <summary className="mx-auto w-fit cursor-pointer list-none rounded-md border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">View more certifications</span>
+                <span className="hidden group-open:inline">Show fewer certifications</span>
+              </summary>
+              <ul className="mt-4 ml-4 divide-y divide-dashed border-l">
+                {DATA.hackathons.slice(4).map((certification, id) => (
+                  <BlurFade
+                    key={certification.title + certification.dates}
+                    delay={BLUR_FADE_DELAY * 15 + id * 0.05}
+                  >
+                    <HackathonCard
+                      title={certification.title}
+                      description={certification.description}
+                      location={certification.location}
+                      dates={certification.dates}
+                      image={certification.image}
+                      links={"links" in certification ? certification.links : undefined}
+                    />
+                  </BlurFade>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       </section>
       <section id="contact">
