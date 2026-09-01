@@ -169,6 +169,7 @@ export default function Page() {
                   tags={project.technologies}
                   image={project.image}
                   video={project.video}
+                  autoplay={true}
                   links={project.links}
                 />
               </BlurFade>
@@ -178,6 +179,7 @@ export default function Page() {
             <div className="flex justify-center">
               <Link
                 href="/projects"
+                prefetch={true}
                 className="rounded-md border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 View more projects
@@ -220,6 +222,7 @@ export default function Page() {
             </div>
             <Link
               href="/blog"
+              prefetch={true}
               className="shrink-0 text-sm font-medium underline-offset-4 hover:underline"
             >
               View all <span aria-hidden="true">-&gt;</span>

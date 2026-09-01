@@ -42,6 +42,7 @@ export default function ProjectsPage() {
               tags={project.technologies}
               image={project.image}
               video={project.video}
+              autoplay={false}
               links={project.links}
             />
           </BlurFade>
