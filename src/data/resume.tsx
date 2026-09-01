@@ -772,7 +772,7 @@ export const DATA = {
     {
       title: "Building real time REST APIs",
       dates: "Nov, 2023",
-      location: "San Francisco, California",
+      location: "Udemy",
       description:
         "Explored the principles of REST architecture, learned to create real-time APIs, and implemented a Blog application.",
       icon: "public",
