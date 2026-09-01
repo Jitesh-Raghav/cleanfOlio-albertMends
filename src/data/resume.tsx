@@ -23,11 +23,11 @@ export const DATA = {
     "REST",
     "Microservices",
     "JavaScript",
+    "TypeScript",
     "Angular",
     "React",
     "Redux",
     "Next.js",
-    "TypeScript",
     "Tailwind",
     "Playwright",
     "Git",
@@ -42,7 +42,10 @@ export const DATA = {
     "HLD",
     "LLD",
     "JUnit",
+    "Playwright",
+    "Jest",
     "Maven",
+    "Elastic Search",
     "Design Patterns"
   ],
   navbar: [
