@@ -23,6 +23,7 @@ interface Props {
   link?: string;
   image?: string;
   video?: string;
+  autoplay?: boolean;
   links?: readonly {
     icon: React.ReactNode;
     type: string;
@@ -40,6 +41,7 @@ export function ProjectCard({
   link,
   image,
   video,
+  autoplay = false,
   links,
   className,
 }: Props) {
@@ -48,6 +50,13 @@ export function ProjectCard({
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement || !video) return;
+
+    // If autoplay is enabled, play immediately on mount
+    if (autoplay) {
+      void videoElement.play().catch(() => {
+        // Autoplay can still be blocked by browser policies.
+      });
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -68,7 +77,7 @@ export function ProjectCard({
       observer.disconnect();
       videoElement.pause();
     };
-  }, [video]);
+  }, [video, autoplay]);
 
   return (
     <Card
@@ -87,7 +96,7 @@ export function ProjectCard({
             loop
             muted
             playsInline
-            preload="none"
+            preload={autoplay ? "auto" : "metadata"}
             className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
           />
         )}
