@@ -31,7 +31,7 @@ export default async function BlogPage() {
   );
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-8 pb-24">
       <div>
         <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
           Engineering notes
