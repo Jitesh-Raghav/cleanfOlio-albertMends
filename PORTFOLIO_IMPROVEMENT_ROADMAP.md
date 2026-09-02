@@ -1,3 +1,29 @@
+I went through it. Honest answer: **you're overstressing on design, but there are real content problems worth fixing.** The site itself (dark theme, project cards, blog, timeline) is a perfectly good modern portfolio — no redesign needed. But there are several inconsistencies that will actively hurt you if a hiring manager reads closely, which is exactly the audience Fix 2 (direct outreach) is targeting.
+
+**Fix these — they contradict your resume/story**
+
+1. **"Software Engineer 1" at Western Union, Jan 2025–Present** vs. resume says **"Associate Software Engineer," Aug 2025–Present.** Different title *and* different start date on your own site vs. your resume. This is the first thing a skeptical reviewer will flag — pick one title and one date and make them match everywhere (resume, LinkedIn, portfolio).
+
+2. **Reserv isn't on the portfolio at all.** Your resume leads with Reserv's booking-system/concurrency work (which we just spent time strengthening), but your site's featured projects are PrepSlay, KwikReels, NotMedium, Drawscribe, CramIt, GoRoam — Reserv is missing. If Reserv is your strongest technical story, it should be on the site, ideally near the top.
+
+3. **Duplicate/templated project descriptions.** PrepSlay, KwikReels, and GoRoam all use the exact same boilerplate line: *"An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt."* That's clearly copy-pasted and doesn't even describe GoRoam (which sounds like a travel app, not a video tool) or PrepSlay (an interview platform, not a video generator). This looks careless to anyone who clicks through more than one project — fix each description to actually describe that project.
+
+4. **Open Source Contributor role (Oct 2023–Jan 2024) links to `li.me`** — a random external site, not a GitHub org or contribution page. If this is a real thing, link to your GitHub contributions or specific PRs. If it's vague/padded, consider cutting it — we already discussed that OSS isn't your differentiator right now, and a suspicious-looking link undercuts credibility more than an absent line would.
+
+5. **Nexus Software link goes to `nexussoft.com`** — worth double-checking this resolves to the actual company and not a broken/wrong domain, same for ViragVigyan.
+
+**Smaller polish items**
+
+- Add the same one-line summary you added to the resume (production experience, 5M+ transactions, immediate joiner) to the About section — right now the About text is generic ("full-stack dev... a ton of personal projects").
+- "Loom" walkthrough link literally points to `loom.com` homepage, not an actual recorded video — either record one or remove the CTA.
+
+**What's actually fine, stop worrying about**
+
+- Visual design, layout, blog section, skills list, certifications — all reasonable and don't need touching.
+- Having many small side projects is fine; you don't need to cut them.
+
+**Priority order:** #1 and #2 first (title/date consistency + adding Reserv) since those directly affect how your resume and portfolio corroborate each other during outreach — that consistency matters most right when a hiring manager you cold-messaged is cross-checking both.
+
 # Portfolio Improvement Roadmap
 
 This document is the working plan for improving the portfolio one step at a time.
