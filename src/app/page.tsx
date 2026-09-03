@@ -7,10 +7,16 @@ import { GithubActivity } from "@/components/github-activity";
 import AntiMetalButton from "@/components/ui/anti-metal-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { getBlogPosts } from "@/data/blog";
 
 import { Video } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
@@ -49,25 +55,52 @@ export default function Page() {
       
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]} 👋`}
-              />
+          <div className="flex flex-row items-start gap-3 sm:gap-5 sm:justify-between">
+            <div className="flex min-w-0 flex-1 flex-col space-y-1.5">
+              <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                <BlurFadeText
+                  delay={BLUR_FADE_DELAY}
+                  className="min-w-0 text-2xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
+                  yOffset={8}
+                  text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
+                />
+                <BlurFade
+                  delay={BLUR_FADE_DELAY}
+                  yOffset={8}
+                  className="shrink-0"
+                >
+                  <Image
+                    src="/Twitter_Verified_Badge.svg.webp"
+                    alt="Verified account"
+                    width={40}
+                    height={40}
+                    className="size-5 shrink-0 object-contain sm:size-10 xl:size-12"
+                  />
+                </BlurFade>
+              </div>
               <BlurFadeText
                 className="max-w-[600px] md:text-xl"
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+            <BlurFade delay={BLUR_FADE_DELAY} className="shrink-0">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div
+                    aria-label="View story"
+                    className="shrink-0 cursor-pointer rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-700 p-[3px]"
+                  >
+                    <Avatar className="size-24 border-2 border-background sm:size-28">
+                      <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                      <AvatarFallback>{DATA.initials}</AvatarFallback>
+                    </Avatar>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent side="left" sideOffset={8}>
+                  <p>View story</p>
+                </TooltipContent>
+              </Tooltip>
             </BlurFade>
           </div>
         </div>
@@ -113,7 +146,13 @@ export default function Page() {
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-xl font-bold">Work Experience</h2>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-emerald-500 dark:text-emerald-300">
+                <span className="size-2 animate-pulse rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                Open for work
+              </span>
+            </div>
           </BlurFade>
           {DATA.work.map((work, id) => (
             <BlurFade
@@ -350,18 +389,42 @@ export default function Page() {
               </div>
               <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                 Get in Touch
-              </h2>
-              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Want to chat? Just shoot me a dm{" "}
-                <Link
-                  href={DATA.contact.social.X.url}
-                  className="text-blue-500 hover:underline"
-                >
-                  with a direct question on twitter
-                </Link>{" "}
-                and I&apos;ll respond whenever I can. I will ignore all
-                soliciting.
-              </p>
+              </h2> 
+             <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+  Want to chat? HMU on{" "}
+  <Link
+    href={DATA.contact.social.X.url}
+     target="_blank"
+    aria-label="Visit my Twitter profile"
+    className="group/twitter inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/10 px-2.5 py-0.5 align-middle font-semibold text-blue-600 transition-all hover:-translate-y-0.5 hover:border-blue-500/70 hover:bg-blue-500/20 hover:shadow-sm dark:text-blue-300"
+  >
+    Twitter
+    <Image
+      src="/newx.png"
+      alt=""
+      width={20}
+      height={20}
+      className="size-5 rounded object-cover transition-transform group-hover/twitter:scale-110"
+    />
+  </Link>{" "}
+  and I&apos;ll get back to you when I can. More ways to reach me →{" "}
+  <Link
+    href="https://linktr.ee/Jitessh"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Visit my Linktree"
+    className="group/linktree inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-0.5 align-middle font-semibold text-emerald-700 transition-all hover:-translate-y-0.5 hover:border-emerald-500/70 hover:bg-emerald-500/20 hover:shadow-sm dark:text-emerald-300"
+  >
+    Linktree
+    <Image
+      src="/unnamed.webp"
+      alt=""
+      width={20}
+      height={20}
+      className="size-5 rounded object-cover transition-transform group-hover/linktree:scale-110"
+    />
+  </Link>
+  </p>
             </div>
           </BlurFade>
         </div>

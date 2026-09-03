@@ -85,6 +85,7 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
+import ClickSound from "@/components/hooks/useAudioPlayer";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
@@ -160,6 +161,7 @@ export default function RootLayout({
             {children}
             <Navbar />
             <ScrollToTop />
+            <ClickSound />
           </TooltipProvider>
         </ThemeProvider>
       </body>
