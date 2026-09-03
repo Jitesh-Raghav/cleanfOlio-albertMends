@@ -28,11 +28,13 @@ export default function Navbar() {
                     buttonVariants({ variant: "ghost", size: "icon" }),
                     "size-12"
                   )}
+                  aria-label={item.label}
+                  title={item.label}
                 >
                   <item.icon className="size-4" />
                 </Link>
               </TooltipTrigger>
-              <TooltipContent>
+              <TooltipContent side="top" sideOffset={8}>
                 <p>{item.label}</p>
               </TooltipContent>
             </Tooltip>
@@ -51,11 +53,13 @@ export default function Navbar() {
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "size-12"
                     )}
+                    aria-label={name}
+                    title={name}
                   >
                     <social.icon className="size-4" />
                   </Link>
                 </TooltipTrigger>
-                <TooltipContent>
+                <TooltipContent side="top" sideOffset={8}>
                   <p>{name}</p>
                 </TooltipContent>
               </Tooltip>
@@ -67,7 +71,7 @@ export default function Navbar() {
             <TooltipTrigger asChild>
               <ModeToggle />
             </TooltipTrigger>
-            <TooltipContent>
+            <TooltipContent side="top" sideOffset={8}>
               <p>Theme</p>
             </TooltipContent>
           </Tooltip>
