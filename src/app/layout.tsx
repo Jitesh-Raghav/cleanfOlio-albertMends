@@ -105,6 +105,10 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description, // e.g., "I'm Jitesh, a full-stack dev..."
+  icons: {
+    icon: "/guy-worker-strong-figure-climb-260nw-1450624247.ico",
+    apple: "/guy-worker-strong-figure-climb-260nw-1450624247.ico",
+  },
   openGraph: {
     title: DATA.name,
     description: DATA.description,
