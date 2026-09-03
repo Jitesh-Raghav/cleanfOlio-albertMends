@@ -233,7 +233,7 @@ export const DATA = {
       dates: "May 2025 - June 2025",
       active: true,
       description:
-        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+        "AI mock interview platform with Vapi voice AI, Deepgram transcription, and OpenRouter-generated questions for 10+ roles. Includes Supabase sessions, Play.ht voice synthesis, and credit-based payments.",
       technologies: [
         "React",  
         "Javascript",
@@ -268,7 +268,7 @@ export const DATA = {
       dates: "April 2025 - May 2025",
       active: true,
       description:
-        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+        "AI short-form video creator that turns prompts into scripts, voiceovers, styled visuals, captions, and music. Supports cinematic, watercolor, cartoon, graphic, and anime styles with credit-based payments.",
       technologies: [
         "Next.js",  
         "Typescript",
@@ -364,7 +364,7 @@ export const DATA = {
       dates: "March 2025 - March 2025",
       active: true,
       description:
-        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+        "AI learning companion that turns any topic into short courses, quizzes, facts, and visual flashcards across multiple categories, powered by credit-based payments.",
       technologies: [
         "Next.js",  
         "Typescript",
@@ -396,7 +396,7 @@ export const DATA = {
       dates: "April 2025 - April 2025",
       active: true,
       description:
-        "An open-source tool for creating AI-driven, short-form videos. Choose templates, character voices, and generate stunning videos instantly with a simple prompt.",
+        "AI travel assistant that creates personalized day-by-day itineraries, ticket plans, and budgets. Customize trips by duration, group size, and style, with credit-based payments built in.",
       technologies: [
         "React",  
         "Typescript",
