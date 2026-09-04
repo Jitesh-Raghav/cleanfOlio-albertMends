@@ -41,6 +41,10 @@ async function getContributions(): Promise<ContributionDay[]> {
 export async function GithubActivity() {
   const contributions = await getContributions();
   const { from, to } = getDateRange();
+  const contributionCount = contributions.reduce(
+    (total, day) => total + day.count,
+    0
+  );
 
   return (
     <section id="github-activity" className="space-y-4">
@@ -48,7 +52,7 @@ export async function GithubActivity() {
         <div>
           <h2 className="text-xl font-bold">Open source activity</h2>
           <p className="text-sm text-muted-foreground">
-            Recent work and contributions on GitHub.
+            {contributionCount.toLocaleString()} contributions in the last year.
           </p>
         </div>
         <Link
