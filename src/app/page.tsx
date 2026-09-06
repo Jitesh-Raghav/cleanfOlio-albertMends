@@ -148,9 +148,9 @@ export default function Page() {
 
             <div className="mt-4 overflow-hidden rounded-xl border border-border/60 bg-black/5">
               <div className="relative aspect-video w-full">
-                {/* Loom owns playback inside this cross-origin iframe; unsupported parent-page controls are intentionally not emulated. */}
+                {/* Loom owns playback inside this cross-origin iframe; speed and caption style must also be configured in Loom. */}
                 <iframe
-                  src={`${loomEmbedUrl}?hide_owner=true&hide_share=true&hide_title=true&cc_load_policy=1`}
+                  src={`${loomEmbedUrl}?hide_owner=true&hide_share=true&hide_title=true&cc_load_policy=1&speed=2`}
                   title="Portfolio walkthrough video"
                   allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
                   allowFullScreen
