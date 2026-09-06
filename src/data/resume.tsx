@@ -6,8 +6,8 @@ export const DATA = {
   initials: "JK",
   url: "https://jiteshraghav.vercel.app/",
   location: "San Francisco, CA",
-  locationLink: "https://www.google.com/maps/place/sanfrancisco",
-  loomUrl: "https://www.loom.com/",
+  locationLink: "https://www.google.com/maps/place",
+  loomUrl: "https://www.loom.com/share/205f1b26eb324fbfa8f991c1fba65fc3",
   //description:
     //"Engineering Graduate ’25 from AIT, Pune. Building cool stuff and tweeting about tech. Very active on Twitter.",
     description:
