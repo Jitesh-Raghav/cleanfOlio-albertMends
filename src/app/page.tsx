@@ -47,6 +47,11 @@ export default function Page() {
     )
     .slice(0, 3);
 
+ const loomEmbedUrl = DATA.loomUrl.replace(
+    "https://www.loom.com/share/",
+    "https://www.loom.com/embed/"
+  );
+
   return (
 
      
@@ -139,6 +144,20 @@ export default function Page() {
                 dotColor="#1f1f1f"
                 className="shrink-0 !w-40"
               />
+            </div>
+
+            <div className="mt-4 overflow-hidden rounded-xl border border-border/60 bg-black/5">
+              <div className="relative aspect-video w-full">
+                {/* Loom owns playback inside this cross-origin iframe; unsupported parent-page controls are intentionally not emulated. */}
+                <iframe
+                  src={`${loomEmbedUrl}?hide_owner=true&hide_share=true&hide_title=true&cc_load_policy=1`}
+                  title="Portfolio walkthrough video"
+                  allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                  className="h-full w-full border-0"
+                />
+              </div>
             </div>
           </div>
         </BlurFade>

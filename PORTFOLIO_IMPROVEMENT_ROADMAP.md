@@ -1,3 +1,7 @@
+use capso or any other screen recorder, add a video preview or upload it somewhere else, maybe add a inbuilt video player in you site...
+Add a reach me out page at the bottom, to directly mail me...apply merco and micro ai
+
+
 I went through it. Honest answer: **you're overstressing on design, but there are real content problems worth fixing.** The site itself (dark theme, project cards, blog, timeline) is a perfectly good modern portfolio — no redesign needed. But there are several inconsistencies that will actively hurt you if a hiring manager reads closely, which is exactly the audience Fix 2 (direct outreach) is targeting.
 
 **Fix these — they contradict your resume/story**
