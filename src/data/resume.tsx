@@ -103,20 +103,38 @@ export const DATA = {
       logoUrl: "/wu.png",
       start: "Jan 2025",
       end: "Present",
-      description:
-        "Worked on developing backend microservices with Java, Spring Boot, REST APIs, and databases, while assisting in integration, testing and CI/CD deployments." },
+      description: {
+        intro:
+          "Working on WUPOS, Western Union's enterprise retail agent portal processing 5M+ daily transactions across 550,000+ agent locations globally.",
+        points: [
+          "Resolved 25+ critical production bugs preventing $150,000-$200,000 in revenue loss, reducing MTTR by 35% through permanent fixes and hot patches.",
+          "Patched an FX rate computation error causing excess fund disbursement across 100+ live transactions; fixed Angular UI state management defects and SSO authentication issues within 1 business day.",
+          "Contributed to event-driven microservices using Kafka for asynchronous inter-service communication handling millions of daily financial transactions.",
+          "Migrated services to Java 17 and Spring Boot 3, reducing runtime costs by 20% and eliminating technical debt.",
+          "Participated in system design discussions for high-availability, fault-tolerant microservices at production scale.",
+        ],
+      },
+    },
     
          {
       company: "ViragVigyan",
       href: "https://www.viragvigyan.com/",
       badges: [],
       location: "Remote",
-      title: "Full Stack developer",
+      title: "Full Stack Developer",
       logoUrl: "/vv.jpg",
       start: "Dec 2024",
       end: "Jun 2025",
-      description:
-      "Built a full-stack warehouse management dashboard with Spring Boot, React, and MySQL, enabling real-time inventory and order tracking. Developed a movie website with dynamic search and filtering features. Contributed across frontend and backend, optimized APIs, and followed agile practices."},
+      description: {
+        intro:
+          "Built and shipped full-stack features across multiple products in a remote startup environment.",
+        points: [
+          "Developed an RBAC system managing permissions across multiple user roles for a custom CRM platform, with Node.js backend services and Linux server deployment via SSH.",
+          "Built React UI components and integrated backend APIs for an inventory management system; developed responsive client landing pages and a movie publishing platform with an admin dashboard.",
+          "Managed MySQL database administration and leveraged Cloudflare Workers and R2 for scheduled jobs and object storage.",
+        ],
+      },
+    },
     
     // {
     //   company: "Shopify",
@@ -139,8 +157,13 @@ export const DATA = {
       logoUrl: "/nvidia.png",
       start: "Jan 2024",
       end: "Apr 2024",
-      description:
-       "Collaborated on backend development projects, building and optimizing APIs using Java and Spring Boot. Contributed to codebase maintenance, debugging, and implementing new features. Gained experience in agile development and hands-on exposure to production-level code, enhancing software quality and performance."
+      description: {
+        intro: "Backend development internship focused on Java-based application development.",
+        points: [
+          "Built and maintained Java booking management applications using Core Java, JSP, Servlets, and MySQL, delivering client-facing features end to end.",
+          "Debugged production defects and improved system reliability following software development best practices in an agile team environment.",
+        ],
+      },
     },
     {
       company: "Open Source Contributor",
@@ -159,13 +182,18 @@ export const DATA = {
       href: "https://www.upwork.com/freelancers/~01fdf6a38198f395a4",
       badges: [],
       location: "Remote",
-      title: "Freelance Software Engineeer",
+      title: "Freelance Software Engineer",
       logoUrl: "/atomic.png",
       start: "Jun 2023",
       end: "Dec 2023",
-      description:
-       "Developed and deployed full-stack applications using Java, Spring Boot, React, and Next.js for diverse clients. Delivered tailored software solutions by gathering requirements, managing timelines, and adapting to client feedback, all while ensuring high-quality, scalable results."
-       },
+      description: {
+        intro: "Delivered full-stack client projects independently across frontend and backend.",
+        points: [
+          "Built a movie recommendation platform with personalized content discovery, responsive UI, and seamless UX using React.",
+          "Developed and deployed a URL shortener with custom link generation, redirection management, and usage analytics.",
+        ],
+      },
+    },
  
     // {
     //   company: "Splunk",

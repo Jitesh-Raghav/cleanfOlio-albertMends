@@ -88,6 +88,32 @@
   }
 
   @layer components {
+    .github-contribution-scroll {
+      scrollbar-color: transparent transparent;
+      scrollbar-width: thin;
+    }
+
+    .github-contribution-scroll:hover {
+      scrollbar-color: hsl(var(--muted-foreground) / 0.55) transparent;
+    }
+
+    .github-contribution-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .github-contribution-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .github-contribution-scroll::-webkit-scrollbar-thumb {
+      border-radius: 9999px;
+      background: transparent;
+    }
+
+    .github-contribution-scroll:hover::-webkit-scrollbar-thumb {
+      background: hsl(var(--muted-foreground) / 0.55);
+    }
+
     .liquid-glass-wrapper {
       position: relative;
       display: flex;

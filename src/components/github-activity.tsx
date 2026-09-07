@@ -1,4 +1,5 @@
 import { ContributionDay, Gitmap } from "@/components/ui/gitmap";
+import { GithubContributionScroll } from "@/components/github-contribution-scroll";
 import Link from "next/link";
 
 const GITHUB_USERNAME = "Jitesh-Raghav";
@@ -64,7 +65,7 @@ export async function GithubActivity() {
           View GitHub
         </Link>
       </div>
-      <div className="overflow-x-auto rounded-lg border border-border/60 p-4">
+      <GithubContributionScroll>
         <Gitmap
           contributions={contributions}
           from={from}
@@ -74,7 +75,7 @@ export async function GithubActivity() {
           cellGap={3}
           className="mx-auto w-max min-w-[700px]"
         />
-      </div>
+      </GithubContributionScroll>
     </section>
   );
 }

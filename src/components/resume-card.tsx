@@ -9,6 +9,13 @@ import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
+type ResumeDescription =
+  | string
+  | {
+      intro: string;
+      points: readonly string[];
+    };
+
 interface ResumeCardProps {
   logoUrl: string;
   altText: string;
@@ -17,7 +24,7 @@ interface ResumeCardProps {
   href?: string;
   badges?: readonly string[];
   period: string;
-  description?: string;
+  description?: ResumeDescription;
 }
 export const ResumeCard = ({
   logoUrl,
@@ -43,6 +50,7 @@ export const ResumeCard = ({
       href={href || "#"}
       className="block cursor-pointer"
       onClick={handleClick}
+      aria-expanded={description ? isExpanded : undefined}
     >
       <Card className="flex">
         <div className="flex-none">
@@ -75,7 +83,7 @@ export const ResumeCard = ({
                 )}
                 <ChevronRightIcon
                   className={cn(
-                    "size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
+                    "size-4 shrink-0 translate-x-0 transform text-muted-foreground transition-all duration-300 ease-out group-hover:translate-x-1",
                     isExpanded ? "rotate-90" : "rotate-0"
                   )}
                 />
@@ -100,7 +108,18 @@ export const ResumeCard = ({
               }}
               className="mt-2 text-xs sm:text-sm"
             >
-              {description}
+              {typeof description === "string" ? (
+                description
+              ) : (
+                <>
+                  <p>{description.intro}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4">
+                    {description.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </motion.div>
           )}
         </div>
