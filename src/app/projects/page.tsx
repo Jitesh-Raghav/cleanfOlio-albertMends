@@ -31,8 +31,9 @@ export default function ProjectsPage() {
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {DATA.projects.map((project, id) => (
           <BlurFade
+            inView
             key={project.title}
-            delay={BLUR_FADE_DELAY + id * 0.05}
+            delay={BLUR_FADE_DELAY + Math.min(id, 3) * 0.05}
           >
             <ProjectCard
               href={project.href}
