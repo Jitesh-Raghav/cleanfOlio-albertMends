@@ -167,7 +167,7 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 w-full space-y-6 sm:space-y-8">
       <div className="relative">
         <Search
           aria-hidden="true"
@@ -195,11 +195,11 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
       )}
 
       {filteredPosts.length > 0 ? (
-        <div ref={listRef} className="scroll-mt-8 space-y-8">
+        <div ref={listRef} className="min-w-0 scroll-mt-8 space-y-6 sm:space-y-8">
           {featuredPost && (
             <Link
               href={`/blog/${featuredPost.slug}`}
-              className="group relative block overflow-hidden rounded-2xl border border-border/60 p-6 transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:p-8"
+              className="group relative block min-w-0 overflow-hidden rounded-2xl border border-border/60 p-5 transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:p-8"
             >
               <div
                 aria-hidden="true"
@@ -215,14 +215,14 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                   {renderPinButton(featuredPost, "-mr-1 -mt-1")}
                 </div>
 
-                <h2 className="mt-5 text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+                <h2 className="mt-5 break-words text-balance text-xl font-bold leading-tight tracking-tight sm:text-3xl">
                   {featuredPost.metadata.title}
                 </h2>
                 <p className="mt-3 line-clamp-3 text-pretty leading-relaxed text-muted-foreground">
                   {featuredPost.metadata.summary ?? "Read this engineering note."}
                 </p>
 
-                <div className="mt-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:text-[11px] sm:tracking-[0.22em]">
                   <time dateTime={featuredPost.metadata.publishedAt}>
                     {formatListDate(featuredPost.metadata.publishedAt)}
                   </time>
@@ -234,14 +234,14 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
             </Link>
           )}
 
-          <div className="divide-y divide-border/60 border-y border-border/60">
+          <div className="min-w-0 divide-y divide-border/60 border-y border-border/60">
             {listPosts.map((post) => (
               <Link
                 href={`/blog/${post.slug}`}
                 key={post.slug}
-                className="group relative -mx-3 block px-3 py-6 transition-colors hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="group relative block min-w-0 py-5 transition-colors hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:-mx-3 sm:px-3 sm:py-6"
               >
-                <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:gap-x-3 sm:text-[11px] sm:tracking-[0.22em]">
                   <time dateTime={post.metadata.publishedAt}>
                     {formatListDate(post.metadata.publishedAt)}
                   </time>
@@ -253,13 +253,13 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                   {renderPinButton(post, "ml-auto -my-1")}
                 </div>
 
-                <h2 className="mt-2.5 text-pretty text-lg font-semibold leading-snug tracking-tight">
+                <h2 className="mt-2.5 break-words text-pretty text-base font-semibold leading-snug tracking-tight sm:text-lg">
                   <span className="bg-gradient-to-r from-current to-current bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
                     {post.metadata.title}
                   </span>
                 </h2>
 
-                <p className="mt-2 line-clamp-2 text-pretty text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 line-clamp-3 break-words text-pretty text-sm leading-relaxed text-muted-foreground sm:line-clamp-2">
                   {post.metadata.summary ?? "Read this engineering note."}
                 </p>
               </Link>
@@ -267,18 +267,22 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
           </div>
 
           {totalPages > 1 && (
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex w-full min-w-0 items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => goToPage(Math.max(1, clampedPage - 1))}
                 disabled={clampedPage === 1}
-                className="inline-flex items-center gap-1 rounded-full border border-border/60 px-3 py-1.5 text-sm font-medium transition-colors hover:border-foreground/25 hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border/60 disabled:hover:bg-transparent"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/60 px-2.5 py-1.5 text-xs font-medium transition-colors hover:border-foreground/25 hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border/60 disabled:hover:bg-transparent sm:px-3 sm:text-sm"
               >
                 <ChevronLeft className="size-3.5" />
                 <span>Back</span>
               </button>
 
-              <div className="flex items-center gap-1">
+              <span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground sm:hidden">
+                {clampedPage} / {totalPages}
+              </span>
+
+              <div className="hidden items-center gap-1 sm:flex">
                 {visiblePages.map((page, index) => {
                   if (page === "ellipsis") {
                     return (
@@ -320,7 +324,7 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                 type="button"
                 onClick={() => goToPage(Math.min(totalPages, clampedPage + 1))}
                 disabled={clampedPage === totalPages}
-                className="inline-flex items-center gap-1 rounded-full border border-border/60 px-3 py-1.5 text-sm font-medium transition-colors hover:border-foreground/25 hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border/60 disabled:hover:bg-transparent"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/60 px-2.5 py-1.5 text-xs font-medium transition-colors hover:border-foreground/25 hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border/60 disabled:hover:bg-transparent sm:px-3 sm:text-sm"
               >
                 <span>Next</span>
                 <ChevronRight className="size-3.5" />

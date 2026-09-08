@@ -89,7 +89,7 @@ export default async function Blog({
   // Comments will be loaded on the client by the CommentSystem component.
 
   return (
-    <section id="blog">
+    <section id="blog" className="min-w-0 w-full">
       <ReadingProgress />
       <script
         type="application/ld+json"
@@ -123,7 +123,7 @@ export default async function Blog({
       </Link>
 
       <header className="mt-8">
-        <h1 className="text-balance text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl">
+        <h1 className="break-words text-balance text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl">
           {post.metadata.title}
         </h1>
 
@@ -145,7 +145,7 @@ export default async function Blog({
       <hr className="my-10 border-border/60" />
 
       <article
-        className="prose prose-neutral max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-[1.35rem] prose-h3:mt-8 prose-h3:text-lg prose-p:leading-[1.75] prose-a:font-medium prose-a:underline prose-a:decoration-foreground/30 prose-a:underline-offset-4 hover:prose-a:decoration-foreground prose-blockquote:border-l-2 prose-blockquote:border-foreground/25 prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-muted-foreground prose-strong:font-semibold prose-hr:border-border/60 prose-img:rounded-xl prose-img:border prose-img:border-border/60"
+        className="prose prose-neutral min-w-0 max-w-none break-words dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-[1.35rem] prose-h3:mt-8 prose-h3:text-lg prose-p:leading-[1.75] prose-a:break-words prose-a:font-medium prose-a:underline prose-a:decoration-foreground/30 prose-a:underline-offset-4 hover:prose-a:decoration-foreground prose-blockquote:border-l-2 prose-blockquote:border-foreground/25 prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-muted-foreground prose-strong:font-semibold prose-hr:border-border/60 prose-img:rounded-xl prose-img:border prose-img:border-border/60"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
 

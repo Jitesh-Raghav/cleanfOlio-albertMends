@@ -31,7 +31,7 @@ export default async function BlogPage() {
   );
 
   return (
-    <section className="space-y-10 pb-14">
+    <section className="min-w-0 w-full space-y-8 pb-14 sm:space-y-10">
       <header>
         <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
           Engineering notes
@@ -39,7 +39,7 @@ export default async function BlogPage() {
         <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
           Blog
         </h1>
-        <p className="mt-3 max-w-xl text-pretty leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
           Practical notes on backend systems, AI, and software engineering.
         </p>
         <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
