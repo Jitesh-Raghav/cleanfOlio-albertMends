@@ -64,6 +64,7 @@ export default function Page() {
             <div className="flex min-w-0 flex-1 flex-col space-y-1.5">
               <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                 <BlurFadeText
+                  as="h1"
                   delay={BLUR_FADE_DELAY}
                   className="min-w-0 text-2xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
                   yOffset={8}
@@ -111,17 +112,17 @@ export default function Page() {
         </div>
       </section>
       <section id="about">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
+        <BlurFade inView delay={BLUR_FADE_DELAY}>
           <h2 className="text-xl font-bold">About</h2>
         </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
+        <BlurFade inView delay={BLUR_FADE_DELAY * 2}>
           <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
             {DATA.summary}
           </Markdown>
         </BlurFade>
       </section>
       <section id="walkthrough" className="pt-2">
-        <BlurFade delay={BLUR_FADE_DELAY * 5}>
+        <BlurFade inView delay={BLUR_FADE_DELAY}>
           <div className="mx-auto max-w-4xl rounded-xl border border-border/40 bg-transparent py-1 sm:px-2 sm:py-2">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-start gap-2.5 text-left">
@@ -164,7 +165,7 @@ export default function Page() {
       </section>
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
+          <BlurFade inView delay={BLUR_FADE_DELAY}>
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-bold">Work Experience</h2>
               <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-emerald-500 dark:text-emerald-300">
@@ -175,8 +176,9 @@ export default function Page() {
           </BlurFade>
           {DATA.work.map((work, id) => (
             <BlurFade
+              inView
               key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
+              delay={BLUR_FADE_DELAY * 2 + id * 0.05}
             >
               <ResumeCard
                 key={work.company}
@@ -195,7 +197,7 @@ export default function Page() {
       </section>
       <section id="projects">
         <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+          <BlurFade inView delay={BLUR_FADE_DELAY}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
@@ -215,8 +217,9 @@ export default function Page() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
             {DATA.projects.slice(0, 6).map((project, id) => (
               <BlurFade
+                inView
                 key={project.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
+                delay={BLUR_FADE_DELAY * 2 + id * 0.05}
               >
                 <ProjectCard
                   href={project.href}
@@ -249,29 +252,33 @@ export default function Page() {
 
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <BlurFade inView delay={BLUR_FADE_DELAY}>
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
           <div className="flex flex-wrap gap-1">
             {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+              <BlurFade
+                inView
+                key={skill}
+                delay={BLUR_FADE_DELAY * 2 + Math.min(id, 8) * 0.03}
+              >
                 <Badge key={skill}>{skill}</Badge>
               </BlurFade>
             ))}
           </div>
         </div>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 13}>
+      <BlurFade inView delay={BLUR_FADE_DELAY}>
         <GithubActivity />
       </BlurFade>
        <section id="blog-cta" className="space-y-5">
-        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+        <BlurFade inView delay={BLUR_FADE_DELAY}>
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
                 I write here
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight">
+              <h2 className="mt-1 text-3xl font-bold tracking-tighter sm:text-5xl">
                 Engineering Notes
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -290,8 +297,9 @@ export default function Page() {
         <div className="grid gap-3 sm:grid-cols-3">
           {recentPosts.map((post, id) => (
             <BlurFade
+              inView
               key={post.slug}
-              delay={BLUR_FADE_DELAY * 10 + id * 0.05}
+              delay={BLUR_FADE_DELAY * 2 + id * 0.05}
             >
               <Link
                 href={`/blog/${post.slug}`}
@@ -316,13 +324,14 @@ export default function Page() {
       </section>
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
+          <BlurFade inView delay={BLUR_FADE_DELAY}>
             <h2 className="text-xl font-bold">Education</h2>
           </BlurFade>
           {DATA.education.map((education, id) => (
             <BlurFade
+              inView
               key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
+              delay={BLUR_FADE_DELAY * 2 + id * 0.05}
             >
               <ResumeCard
                 key={education.school}
@@ -339,7 +348,7 @@ export default function Page() {
       </section>
       <section id="hackathons">
         <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
+          <BlurFade inView delay={BLUR_FADE_DELAY}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
@@ -353,12 +362,13 @@ export default function Page() {
               </div>
             </div>
           </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 14}>
+          <BlurFade inView delay={BLUR_FADE_DELAY * 2}>
             <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
               {DATA.hackathons.slice(0, 4).map((project, id) => (
                 <BlurFade
+                  inView
                   key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 15 + id * 0.05}
+                  delay={BLUR_FADE_DELAY * 2 + id * 0.05}
                 >
                   <HackathonCard
                     title={project.title}
@@ -381,8 +391,9 @@ export default function Page() {
               <ul className="mt-4 ml-4 divide-y divide-dashed border-l">
                 {DATA.hackathons.slice(4).map((certification, id) => (
                   <BlurFade
+                    inView
                     key={certification.title + certification.dates}
-                    delay={BLUR_FADE_DELAY * 15 + id * 0.05}
+                    delay={BLUR_FADE_DELAY + id * 0.05}
                   >
                     <HackathonCard
                       title={certification.title}
@@ -401,7 +412,7 @@ export default function Page() {
       </section>
       <section id="contact">
         <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
+          <BlurFade inView delay={BLUR_FADE_DELAY}>
             <div className="space-y-3">
               <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
                 Contact
