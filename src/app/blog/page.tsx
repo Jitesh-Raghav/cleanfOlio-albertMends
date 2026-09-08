@@ -31,16 +31,21 @@ export default async function BlogPage() {
   );
 
   return (
-    <section className="space-y-8 pb-14">
-      <div>
+    <section className="space-y-10 pb-14">
+      <header>
         <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
           Engineering notes
         </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">Blog</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+          Blog
+        </h1>
+        <p className="mt-3 max-w-xl text-pretty leading-relaxed text-muted-foreground">
           Practical notes on backend systems, AI, and software engineering.
         </p>
-      </div>
+        <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          {posts.length} notes and counting
+        </p>
+      </header>
       <BlogBrowser posts={posts} />
     </section>
   );
