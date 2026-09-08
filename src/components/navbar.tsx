@@ -22,7 +22,7 @@ export default function Navbar() {
         backgroundOpacity={0.06}
         saturation={1.4}
         brightness={60}
-        opacity={0.9}a
+        opacity={0.9}
         blur={11}
         displace={0.5}
         distortionScale={-180}
