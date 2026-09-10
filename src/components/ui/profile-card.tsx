@@ -4,18 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import {
-  Check,
-  Clock,
-  Copy,
-  Globe,
-  Layers,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Zap,
-} from "lucide-react";
+import { Check, Clock, Copy, Globe, Mail, MapPin, Zap } from "lucide-react";
 import Image from "next/image";
+import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 
 interface ProfileCardProps {
@@ -31,8 +22,7 @@ interface ProfileCardProps {
   /** Short label for the zone, e.g. "IST". */
   timeZoneAbbr?: string;
   location?: string;
-  focus?: string;
-  replyTime?: string;
+  socialUrl?: string;
   /** Hours (0-24) shaded as active on the day strip. */
   workingHours?: [number, number];
   className?: string;
@@ -132,8 +122,7 @@ export default function ProfileCard({
   timeZone = "Asia/Kolkata",
   timeZoneAbbr = "IST",
   location = "India",
-  focus = "Backend & distributed systems",
-  replyTime = "Usually within a day",
+  socialUrl = "https://linktr.ee/Jitessh",
   workingHours = [10, 19],
   className,
 }: ProfileCardProps) {
@@ -192,9 +181,12 @@ export default function ProfileCard({
         : timeZoneAbbr,
       hint: zoneDelta,
     },
-    { icon: MapPin, label: "Based in", value: location, hint: "Remote friendly" },
-    { icon: Layers, label: "Focus", value: focus, hint: null },
-    { icon: MessageCircle, label: "Replies", value: replyTime, hint: null },
+    {
+      icon: MapPin,
+      label: "Based in",
+      value: location,
+      hint: "Remote friendly",
+    },
   ];
 
   return (
@@ -207,73 +199,89 @@ export default function ProfileCard({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 -bottom-8 top-[72%] rounded-[28px] border border-emerald-500/40 bg-emerald-500/10 shadow-[0_28px_60px_-26px_rgba(16,185,129,0.35)]"
+        className="pointer-events-none absolute inset-x-3 -bottom-7 top-[74%] rounded-[24px] border border-emerald-500/40 bg-emerald-500/10 shadow-[0_28px_60px_-26px_rgba(16,185,129,0.35)] sm:inset-x-4 sm:-bottom-8 sm:rounded-[28px]"
       />
 
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 -bottom-8 flex h-8 items-center justify-center gap-2 px-6 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-700 sm:text-[11px] sm:tracking-[0.18em] dark:text-emerald-300"
+        className="absolute inset-x-0 -bottom-7 flex h-7 items-center justify-center gap-1.5 px-4 text-center text-[9px] font-semibold uppercase tracking-[0.14em] text-emerald-700 sm:-bottom-8 sm:h-8 sm:gap-2 sm:px-6 sm:text-[11px] sm:tracking-[0.18em] dark:text-emerald-300"
       >
-        <Zap className="size-3.5 shrink-0" />
+        <Zap className="size-3 shrink-0 sm:size-3.5" />
         <span className="truncate">{glowText}</span>
       </div>
 
-      <Card className="relative z-10 overflow-hidden rounded-[28px] border border-border/60 bg-[radial-gradient(120%_120%_at_30%_10%,#ffffff_0%,#f6f6f7_60%,#efeff1_100%)] text-foreground shadow-xl dark:border-white/10 dark:bg-[radial-gradient(120%_120%_at_30%_10%,#1c1c1e_0%,#121213_60%,#0c0c0d_100%)]">
-        <CardContent className="p-6 text-foreground sm:p-8">
-          <div className="flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            <div className="flex min-w-0 items-center gap-2">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "inline-block size-2 shrink-0 animate-pulse rounded-full",
-                  statusColor
-                )}
-              />
-              <span className="truncate">{statusText}</span>
+      <Card className="relative z-10 overflow-hidden rounded-[24px] border border-border/60 bg-[radial-gradient(120%_120%_at_30%_10%,#ffffff_0%,#f6f6f7_60%,#efeff1_100%)] text-foreground shadow-xl sm:rounded-[28px] dark:border-white/10 dark:bg-[radial-gradient(120%_120%_at_30%_10%,#1c1c1e_0%,#121213_60%,#0c0c0d_100%)]">
+        <CardContent className="p-4 text-foreground sm:p-6">
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex min-w-0 items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:text-[11px] sm:tracking-[0.18em]">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "inline-block size-1.5 shrink-0 animate-pulse rounded-full sm:size-2",
+                    statusColor
+                  )}
+                />
+                <span className="truncate">{statusText}</span>
+              </div>
+
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="relative size-11 shrink-0 overflow-hidden rounded-full ring-1 ring-border sm:size-14 dark:ring-white/15">
+                  <Image
+                    src={avatarSrc}
+                    alt={`${name} avatar`}
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold leading-tight tracking-tight sm:truncate sm:text-2xl">
+                    {name}
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-snug text-muted-foreground sm:truncate sm:text-sm">
+                    {role}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
-              <Clock className="size-3.5" />
-              <span className="tabular-nums" suppressHydrationWarning>
-                {zone ? `${zone.weekday} ${zone.time}` : "--:--"}
+            <a
+              href={socialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Scan for socials on Linktree"
+              title="Scan for socials..."
+              className="group flex shrink-0 flex-col items-center justify-center"
+            >
+              <span className="rounded-xl border border-emerald-500/40 bg-emerald-950 p-1 shadow-[0_10px_28px_-16px_rgba(16,185,129,0.55)] transition-transform group-hover:-translate-y-0.5 sm:rounded-2xl sm:p-1.5">
+                <QRCodeSVG
+                  value={socialUrl}
+                  size={64}
+                  bgColor="transparent"
+                  fgColor="#6ee7b7"
+                  level="M"
+                  marginSize={0}
+                  className="block size-11 sm:size-14"
+                />
               </span>
-            </div>
+            </a>
           </div>
 
-          <div className="mt-7 flex items-center gap-4">
-            <div className="relative size-14 shrink-0 overflow-hidden rounded-full ring-1 ring-border dark:ring-white/15">
-              <Image
-                src={avatarSrc}
-                alt={`${name} avatar`}
-                fill
-                sizes="56px"
-                className="object-cover"
-              />
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">
-                {name}
-              </h3>
-              <p className="mt-0.5 truncate text-sm text-muted-foreground">
-                {role}
-              </p>
-            </div>
-          </div>
-
-          <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border/60 pt-6 dark:border-white/10">
+          <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-border/60 pt-3 sm:mt-4 sm:gap-x-6 sm:pt-3.5 dark:border-white/10">
             {details.map(({ icon: Icon, label, value, hint }) => (
               <div key={label} className="min-w-0">
-                <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:tracking-[0.16em]">
                   <Icon className="size-3 shrink-0" />
                   {label}
                 </dt>
-                <dd className="mt-1.5 text-sm font-medium leading-snug">
+                <dd className="mt-1 break-words text-[13px] font-medium leading-snug sm:text-sm">
                   {value}
                 </dd>
                 {hint ? (
                   <p
-                    className="mt-0.5 text-[11px] leading-snug text-muted-foreground"
+                    className="mt-0.5 text-[10px] leading-snug text-muted-foreground sm:text-[11px]"
                     suppressHydrationWarning
                   >
                     {hint}
@@ -283,15 +291,25 @@ export default function ProfileCard({
             ))}
           </dl>
 
-          <div className="mt-7">
-            <div className="flex items-baseline justify-between gap-3 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              <span>My day</span>
-              <span suppressHydrationWarning>
-                {awake ? "Awake" : "Off the clock"}
+          <div className="mt-3.5 sm:mt-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:tracking-[0.16em]">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="size-3 shrink-0" />
+                My day
+              </span>
+              <span
+                className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5 tabular-nums"
+                suppressHydrationWarning
+              >
+                <span>{awake ? "Awake" : "Off the clock"}</span>
+                <span aria-hidden="true" className="text-border">
+                  ·
+                </span>
+                <span>{zone ? `${zone.weekday} ${zone.time}` : "--:--"}</span>
               </span>
             </div>
 
-            <div className="relative mt-2.5 h-3">
+            <div className="relative mt-2 h-2.5">
               <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-foreground/10 dark:bg-white/10">
                 <div
                   className="absolute inset-y-0 rounded-full bg-emerald-500/40"
@@ -302,25 +320,25 @@ export default function ProfileCard({
               {dayProgress !== null ? (
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 h-3 w-[2px] -translate-x-1/2 rounded-full bg-foreground"
+                  className="absolute top-0 h-2.5 w-[2px] -translate-x-1/2 rounded-full bg-foreground"
                   style={{ left: `${dayProgress}%` }}
                 />
               ) : null}
             </div>
 
-            <p className="mt-2 text-[11px] text-muted-foreground">
+            <p className="mt-1.5 text-[10px] text-muted-foreground sm:text-[11px]">
               Usually online {formatHour(dayStart)} – {formatHour(dayEnd)}{" "}
               {timeZoneAbbr}
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-3.5 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
             <Button
               asChild
-              className="h-12 justify-start gap-3 rounded-2xl px-4 text-sm"
+              className="h-10 justify-center gap-2 rounded-xl px-2.5 text-xs sm:h-11 sm:justify-start sm:gap-3 sm:rounded-2xl sm:px-4 sm:text-sm"
             >
               <a href={`mailto:${email}`}>
-                <Mail className="size-4" />
+                <Mail className="size-3.5 sm:size-4" />
                 Hire me
               </a>
             </Button>
@@ -330,14 +348,14 @@ export default function ProfileCard({
               variant="outline"
               onClick={handleCopy}
               aria-label={`Copy email address ${email}`}
-              className="h-12 justify-start gap-3 rounded-2xl border-border/70 bg-transparent px-4 text-sm hover:bg-foreground/5 dark:border-white/15 dark:hover:bg-white/10"
+              className="h-10 justify-center gap-2 rounded-xl border-border/70 bg-transparent px-2.5 text-xs hover:bg-foreground/5 sm:h-11 sm:justify-start sm:gap-3 sm:rounded-2xl sm:px-4 sm:text-sm dark:border-white/15 dark:hover:bg-white/10"
             >
               {copied ? (
-                <Check className="size-4 text-emerald-500" />
+                <Check className="size-3.5 text-emerald-500 sm:size-4" />
               ) : (
-                <Copy className="size-4" />
+                <Copy className="size-3.5 sm:size-4" />
               )}
-              {copied ? "Copied" : "Copy email"}
+              <span className="truncate">{copied ? "Copied" : "Copy email"}</span>
             </Button>
           </div>
         </CardContent>
