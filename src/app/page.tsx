@@ -7,6 +7,7 @@ import { GithubActivity } from "@/components/github-activity";
 import AntiMetalButton from "@/components/ui/anti-metal-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import ProfileCard from "@/components/ui/profile-card";
 import {
   Tooltip,
   TooltipContent,
@@ -458,6 +459,18 @@ export default function Page() {
             </div>
           </BlurFade>
         </div>
+      </section>
+      <section id="card" className="pb-12">
+        <BlurFade inView delay={BLUR_FADE_DELAY}>
+          <ProfileCard
+            name={DATA.name}
+            role={`Engineering @ ${DATA.work[0].company}`}
+            email={DATA.contact.email}
+            avatarSrc={DATA.avatarUrl}
+            statusText="Available for work"
+            glowText="Currently building & writing"
+          />
+        </BlurFade>
       </section>
     </main>
     

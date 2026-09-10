@@ -99,7 +99,7 @@ export const DATA = {
       href: "https://www.westernunion.com/in/en/home.html",
       badges: [],
       location: "Hybrid",
-      title: "Software Engineer 1",
+      title: "Associate Software Engineer",
       logoUrl: "/wu.png",
       start: "Jan 2025",
       end: "Present",
