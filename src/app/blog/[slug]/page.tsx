@@ -6,8 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-//import { LazyCommentSystem } from "@/components/blog/comment-system-lazy";
-// Keep this page static; comments are loaded client-side by the CommentSystem.
+import { LazyCommentSystem } from "@/components/blog/comment-system-lazy";
 
 export function generateStaticParams() {
   return getBlogPosts().map(({ slug }) => ({ slug }));
@@ -85,8 +84,6 @@ export default async function Blog({
   }
 
   const { newer, older } = getAdjacentPosts(params.slug);
-
-  // Comments will be loaded on the client by the CommentSystem component.
 
   return (
     <section id="blog" className="min-w-0 w-full">
@@ -187,7 +184,7 @@ export default async function Blog({
           )}
         </nav>
       )}
-      {/* <LazyCommentSystem slug={params.slug} /> */}
+      <LazyCommentSystem slug={params.slug} />
     </section>
   );
 }
