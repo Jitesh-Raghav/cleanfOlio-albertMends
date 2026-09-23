@@ -4,6 +4,7 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { GithubActivity } from "@/components/github-activity";
+import { LoomEmbed } from "@/components/loom-embed";
 import AntiMetalButton from "@/components/ui/anti-metal-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -149,17 +150,9 @@ export default function Page() {
             </div>
 
             <div className="mt-4 overflow-hidden rounded-xl border border-border/60 bg-black/5">
-              <div className="relative aspect-video w-full">
-                {/* Loom owns playback inside this cross-origin iframe; speed and caption style must also be configured in Loom. */}
-                <iframe
-                  src={`${loomEmbedUrl}?hide_owner=true&hide_share=true&hide_title=true&cc_load_policy=1&speed=2`}
-                  title="Portfolio walkthrough video"
-                  allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                  className="h-full w-full border-0"
-                />
-              </div>
+              <LoomEmbed
+                src={`${loomEmbedUrl}?hide_owner=true&hide_share=true&hide_title=true&cc_load_policy=1&speed=2`}
+              />
             </div>
           </div>
         </BlurFade>
