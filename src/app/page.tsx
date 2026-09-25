@@ -453,7 +453,7 @@ export default function Page() {
           </BlurFade>
         </div>
       </section>
-      <section id="card" className="pb-12">
+      <section id="card" className="pb-32 sm:pb-36">
         <BlurFade inView delay={BLUR_FADE_DELAY}>
           <ProfileCard
             name={DATA.name}

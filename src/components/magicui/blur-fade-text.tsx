@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion, Variants } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, Variants } from "framer-motion";
 import { useMemo } from "react";
 
 interface BlurFadeTextProps {
@@ -28,6 +28,7 @@ const BlurFadeText = ({
   animateByCharacter = false,
   as: Wrapper = "div",
 }: BlurFadeTextProps) => {
+  const shouldReduceMotion = useReducedMotion();
   const defaultVariants: Variants = {
     hidden: { y: yOffset, opacity: 0, filter: "blur(8px)" },
     visible: { y: 0, opacity: 1, filter: "blur(0px)" },
@@ -42,13 +43,14 @@ const BlurFadeText = ({
           {characters.map((char, i) => (
             <motion.span
               key={i}
-              initial="hidden"
+              initial={shouldReduceMotion ? false : "hidden"}
               animate="visible"
-              exit="hidden"
+              exit={shouldReduceMotion ? undefined : "hidden"}
               variants={combinedVariants}
               transition={{
                 yoyo: Infinity,
-                delay: delay + i * characterDelay,
+                delay: shouldReduceMotion ? 0 : delay + i * characterDelay,
+                duration: shouldReduceMotion ? 0 : undefined,
                 ease: "easeOut",
               }}
               className={cn("inline-block", className)}
@@ -66,13 +68,14 @@ const BlurFadeText = ({
     <Wrapper className="flex">
       <AnimatePresence>
         <motion.span
-          initial="hidden"
+          initial={shouldReduceMotion ? false : "hidden"}
           animate="visible"
-          exit="hidden"
+          exit={shouldReduceMotion ? undefined : "hidden"}
           variants={combinedVariants}
           transition={{
             yoyo: Infinity,
-            delay,
+            delay: shouldReduceMotion ? 0 : delay,
+            duration: shouldReduceMotion ? 0 : undefined,
             ease: "easeOut",
           }}
           className={cn("inline-block", className)}
