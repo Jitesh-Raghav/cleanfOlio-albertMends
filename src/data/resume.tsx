@@ -348,7 +348,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-       image: "/nomed.PNG",
+       image: "/blogmed.png",
       video:
         "",
     },
