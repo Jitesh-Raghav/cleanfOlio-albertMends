@@ -21,9 +21,9 @@ const BlurFade = ({
   children,
   className,
   variant,
-  duration = 0.4,
+  duration = 0.8,
   delay = 0,
-  yOffset = 6,
+  yOffset = 18,
   inView = false,
   inViewMargin = "-50px",
   blur = "6px",
@@ -48,7 +48,7 @@ const BlurFade = ({
         transition={{
           delay: shouldReduceMotion ? 0 : 0.04 + delay,
           duration: shouldReduceMotion ? 0 : duration,
-          ease: "easeOut",
+          ease: [0.22, 1, 0.36, 1],
         }}
         className={className}
       >

@@ -19,7 +19,7 @@ export function GithubContributionScroll({
   }, []);
 
   return (
-    <div ref={scrollRef} className="github-contribution-scroll overflow-x-auto rounded-lg border border-border/60 p-4">
+    <div ref={scrollRef} className="github-contribution-scroll overflow-x-auto rounded-[1.35rem] bg-background/60 p-4 sm:p-6">
       {children}
     </div>
   );

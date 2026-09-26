@@ -120,7 +120,7 @@ export default async function Blog({
       </Link>
 
       <header className="mt-8">
-        <h1 className="break-words text-balance text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl">
+        <h1 className="break-words text-balance font-display text-4xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-5xl">
           {post.metadata.title}
         </h1>
 
@@ -130,11 +130,11 @@ export default async function Blog({
           </p>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
           <time dateTime={post.metadata.publishedAt}>
             {formatDate(post.metadata.publishedAt)}
           </time>
-          <span aria-hidden="true" className="size-1 rounded-full bg-current opacity-50" />
+          <span aria-hidden="true" className="size-1 rounded-full bg-brand" />
           <span>{post.metadata.readingTime} read</span>
         </div>
       </header>
@@ -142,7 +142,7 @@ export default async function Blog({
       <hr className="my-10 border-border/60" />
 
       <article
-        className="prose prose-neutral min-w-0 max-w-none break-words dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-[1.35rem] prose-h3:mt-8 prose-h3:text-lg prose-p:leading-[1.75] prose-a:break-words prose-a:font-medium prose-a:underline prose-a:decoration-foreground/30 prose-a:underline-offset-4 hover:prose-a:decoration-foreground prose-blockquote:border-l-2 prose-blockquote:border-foreground/25 prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-muted-foreground prose-strong:font-semibold prose-hr:border-border/60 prose-img:rounded-xl prose-img:border prose-img:border-border/60"
+        className="prose prose-neutral min-w-0 max-w-none break-words dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-[1.35rem] prose-h3:mt-8 prose-h3:text-lg prose-p:leading-[1.75] prose-a:break-words prose-a:font-medium prose-a:underline prose-a:decoration-brand/50 prose-a:underline-offset-4 hover:prose-a:decoration-brand prose-blockquote:border-l-2 prose-blockquote:border-brand prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-muted-foreground prose-strong:font-semibold prose-hr:border-border/60 prose-img:rounded-xl prose-img:border prose-img:border-border/60"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
 

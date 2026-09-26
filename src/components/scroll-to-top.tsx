@@ -37,10 +37,10 @@ export function ScrollToTop() {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-20 right-6 sm:bottom-8 sm:right-8 z-50 rounded-full bg-foreground text-background p-2 sm:p-2.5 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 dark:focus:ring-offset-background"
+          className="fixed bottom-24 right-4 z-50 flex size-11 items-center justify-center rounded-full border border-border/70 bg-background/70 text-foreground shadow-[0_10px_30px_-12px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/60 hover:text-brand sm:bottom-8 sm:right-8"
           aria-label="Scroll to top"
         >
-          <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6" />
+          <ArrowUp className="size-4" />
         </button>
       )}
     </>

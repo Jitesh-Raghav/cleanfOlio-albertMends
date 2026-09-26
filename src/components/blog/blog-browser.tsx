@@ -171,7 +171,7 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
       <div className="relative">
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <input
           id="blog-search"
@@ -181,9 +181,9 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search engineering notes"
           aria-label="Search engineering notes"
-          className="h-12 w-full rounded-xl border border-border/60 bg-transparent pl-10 pr-14 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/30 focus:bg-accent/20 [&::-webkit-search-cancel-button]:hidden"
+          className="h-12 w-full rounded-full border border-border/70 bg-card/60 pl-11 pr-14 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-brand/60 focus:bg-accent/20 [&::-webkit-search-cancel-button]:hidden"
         />
-        <kbd className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 select-none rounded border border-border/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
+        <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 select-none rounded border border-border/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
           /
         </kbd>
       </div>
@@ -199,11 +199,11 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
           {featuredPost && (
             <Link
               href={`/blog/${featuredPost.slug}`}
-              className="group relative block min-w-0 overflow-hidden rounded-2xl border border-border/60 p-5 transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:p-8"
+              className="group relative block min-w-0 overflow-hidden rounded-[1.75rem] border border-border/70 bg-card p-6 transition-colors hover:border-brand/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:p-8"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-foreground/[0.05] via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/[0.12] via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"
               />
               <div className="relative">
                 <div className="flex items-start justify-between gap-3">
@@ -215,7 +215,7 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                   {renderPinButton(featuredPost, "-mr-1 -mt-1")}
                 </div>
 
-                <h2 className="mt-5 break-words text-balance text-xl font-bold leading-tight tracking-tight sm:text-3xl">
+                <h2 className="mt-5 break-words text-balance font-display text-2xl font-medium leading-[1.05] tracking-[-0.03em] sm:text-4xl">
                   {featuredPost.metadata.title}
                 </h2>
                 <p className="mt-3 line-clamp-3 text-pretty leading-relaxed text-muted-foreground">
@@ -253,7 +253,7 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                   {renderPinButton(post, "ml-auto -my-1")}
                 </div>
 
-                <h2 className="mt-2.5 break-words text-pretty text-base font-semibold leading-snug tracking-tight sm:text-lg">
+                <h2 className="mt-2.5 break-words text-pretty font-display text-lg font-medium leading-snug tracking-[-0.02em] sm:text-xl">
                   <span className="bg-gradient-to-r from-current to-current bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
                     {post.metadata.title}
                   </span>
@@ -310,7 +310,7 @@ export function BlogBrowser({ posts }: BlogBrowserProps) {
                       className={cn(
                         "flex size-8 items-center justify-center rounded-full text-xs font-medium transition-colors",
                         isActive
-                          ? "bg-foreground text-background"
+                          ? "bg-brand text-brand-foreground"
                           : "text-muted-foreground hover:bg-accent/40 hover:text-foreground"
                       )}
                     >

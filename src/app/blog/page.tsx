@@ -1,4 +1,5 @@
 import { BlogBrowser } from "@/components/blog/blog-browser";
+import { Accent } from "@/components/site/section-heading";
 import { getBlogPosts } from "@/data/blog";
 
 export const metadata = {
@@ -33,17 +34,14 @@ export default async function BlogPage() {
   return (
     <section className="min-w-0 w-full space-y-8 pb-14 sm:space-y-10">
       <header>
-        <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
-          Engineering notes
+        <p className="eyebrow">
+          <span className="text-brand">({String(posts.length).padStart(2, "0")})</span>&nbsp;&nbsp;Engineering notes
         </p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
-          Blog
+        <h1 className="mt-5 font-display text-6xl font-medium leading-[0.92] tracking-[-0.05em] sm:text-7xl">
+          The <Accent>blog.</Accent>
         </h1>
-        <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
           Practical notes on backend systems, AI, and software engineering.
-        </p>
-        <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-          {posts.length} notes and counting
         </p>
       </header>
       <BlogBrowser posts={posts} />

@@ -1,17 +1,10 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { SpotlightCard } from "@/components/site/spotlight-card";
 import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import Markdown from "react-markdown";
 import { useEffect, useRef } from "react";
 
 interface Props {
@@ -20,17 +13,22 @@ interface Props {
   description: string;
   dates: string;
   tags: readonly string[];
-  link?: string;
   image?: string;
   video?: string;
-  autoplay?: boolean;
   links?: readonly {
     icon: React.ReactNode;
     type: string;
     href: string;
   }[];
+  /** Larger type and media for featured slots. */
+  featured?: boolean;
+  /** On large screens, let the media grow so cards in a row share one height. */
+  stretch?: boolean;
   className?: string;
 }
+
+const withLeadingSlash = (src: string) =>
+  src.startsWith("/") || src.startsWith("http") ? src : `/${src}`;
 
 export function ProjectCard({
   title,
@@ -38,26 +36,23 @@ export function ProjectCard({
   description,
   dates,
   tags,
-  link,
   image,
   video,
-  autoplay = false,
   links,
+  featured = false,
+  stretch = false,
   className,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const liveLinks = links?.filter((link) => link.href) ?? [];
+  const visibleTags = tags.slice(0, 4);
+  const hiddenTagCount = tags.length - visibleTags.length;
 
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement || !video) return;
 
-    // If autoplay is enabled, play immediately on mount
-    if (autoplay) {
-      void videoElement.play().catch(() => {
-        // Autoplay can still be blocked by browser policies.
-      });
-    }
-
+    // Only decode video while the card is on screen.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -68,7 +63,7 @@ export function ProjectCard({
           videoElement.pause();
         }
       },
-      { threshold: 0.25, rootMargin: "100px 0px" }
+      { threshold: 0.2, rootMargin: "120px 0px" }
     );
 
     observer.observe(videoElement);
@@ -77,80 +72,110 @@ export function ProjectCard({
       observer.disconnect();
       videoElement.pause();
     };
-  }, [video, autoplay]);
+  }, [video]);
 
   return (
-    <Card
-      className={
-        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
-      }
+    <SpotlightCard
+      className={cn(
+        "group flex h-full flex-col rounded-[1.75rem] border border-border/70 bg-card p-2 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_hsl(var(--brand)/0.45)]",
+        className
+      )}
     >
       <Link
         href={href || "#"}
-        className={cn("block cursor-pointer", className)}
+        target={href ? "_blank" : undefined}
+        rel={href ? "noopener noreferrer" : undefined}
+        aria-label={`Open ${title}`}
+        className={cn(
+          "relative block aspect-[16/10] overflow-hidden rounded-[1.35rem] bg-muted",
+          stretch && "lg:aspect-auto lg:min-h-[19rem] lg:flex-1"
+        )}
       >
-        {video && (
+        {/* Branded backdrop, visible until (or instead of) the media paints. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(120%_120%_at_0%_0%,hsl(var(--brand)/0.22),transparent_55%)] font-display text-4xl font-medium tracking-[-0.04em] text-foreground/15"
+        >
+          {title}
+        </div>
+        {video ? (
           <video
             ref={videoRef}
-            src={video}
+            src={withLeadingSlash(video)}
             loop
             muted
             playsInline
-            preload={autoplay ? "auto" : "metadata"}
-            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
+            preload="metadata"
+            className="pointer-events-none absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
-        )}
-        {image && (
+        ) : image ? (
           <Image
-            src={image}
+            src={withLeadingSlash(image)}
             alt={title}
-            width={500}
-            height={300}
-            className="h-40 w-full overflow-hidden object-cover object-top"
+            fill
+            sizes={featured ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 380px, 100vw"}
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
-        )}
+        ) : null}
+
+        <div aria-hidden="true" className="absolute inset-0 rounded-[1.35rem] ring-1 ring-inset ring-foreground/10" />
+
+        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/90 backdrop-blur-md">
+          {dates}
+        </span>
+        <span className="absolute right-3 top-3 flex size-10 translate-y-2 items-center justify-center rounded-full bg-white text-black opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <ArrowUpRight className="size-4" />
+        </span>
       </Link>
-      <CardHeader className="px-2">
-        <div className="space-y-1">
-          <CardTitle className="mt-1 text-base">{title}</CardTitle>
-          <time className="font-sans text-xs">{dates}</time>
-          <div className="hidden font-sans text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
-          </div>
-          <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
-            {description}
-          </Markdown>
-        </div>
-      </CardHeader>
-      <CardContent className="mt-auto flex flex-col px-2">
-        {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {tags?.map((tag) => (
-              <Badge
-                className="px-1 py-0 text-[10px]"
-                variant="secondary"
+
+      <div className={cn("flex flex-col px-3 pb-3 pt-5 sm:px-4", !stretch && "flex-1")}>
+        <h3
+          className={cn(
+            "font-display font-medium tracking-[-0.03em]",
+            featured ? "text-3xl sm:text-4xl" : "text-2xl"
+          )}
+        >
+          {title}
+        </h3>
+        <p className="mt-2.5 line-clamp-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+
+        <div className="mt-auto flex flex-col gap-5 pt-6">
+          <ul className="flex flex-wrap gap-1.5">
+            {visibleTags.map((tag) => (
+              <li
                 key={tag}
+                className="rounded-full border border-border/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground"
               >
                 {tag}
-              </Badge>
+              </li>
             ))}
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="px-2 pb-2">
-        {links && links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links?.map((link, idx) => (
-              <Link href={link?.href} key={idx} target="_blank">
-                <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
+            {hiddenTagCount > 0 && (
+              <li className="rounded-full px-1.5 py-1 font-mono text-[10px] text-muted-foreground">
+                +{hiddenTagCount}
+              </li>
+            )}
+          </ul>
+
+          {liveLinks.length > 0 && (
+            <div className="flex items-center gap-1.5 border-t border-border/60 pt-4">
+              {liveLinks.map((link) => (
+                <Link
+                  key={link.type}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 text-xs font-medium transition-colors hover:bg-foreground hover:text-background"
+                >
                   {link.icon}
                   {link.type}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        )}
-      </CardFooter>
-    </Card>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </SpotlightCard>
   );
 }

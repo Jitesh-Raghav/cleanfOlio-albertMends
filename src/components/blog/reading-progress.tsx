@@ -34,10 +34,10 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[900] h-[2px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[2100] h-[2px]"
     >
       <div
-        className="h-full origin-left bg-foreground/80"
+        className="h-full origin-left bg-gradient-to-r from-brand to-rose-500"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

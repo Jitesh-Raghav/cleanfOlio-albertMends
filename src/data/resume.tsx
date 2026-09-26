@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
+import { FolderGit2Icon, HomeIcon, NotebookIcon } from "lucide-react";
 
 export const DATA = {
   name: "Jitesh Raghav",
@@ -15,7 +15,13 @@ export const DATA = {
   summary:
     //"At the end of 2022, I quit my job as a software engineer to go fulltime into building and scaling my own SaaS businesses. In the past, [I pursued a double degree in computer science and business](/#education), [interned at big tech companies in Silicon Valley](https://www.youtube.com/watch?v=d-LJ2e5qKdE), and [competed in over 21 hackathons for fun](/#hackathons). I also had the pleasure of being a part of the first ever in-person cohort of buildspace called [buildspace sf1](https://buildspace.so/sf1).",
     "[Full-stack dev @WesternUnion](/#about) experienced in [Spring Boot, Java, React, and Next.js](/#skills). My background includes [full time SDE roles, opensource contributions, internships, freelance work, a ton of personal projects. ](/#)and a range of courses and [certifications](/#hackathons).",
-     avatarUrl: "/me.png",
+  // Scroll-revealed statement in the About section. *Asterisks* mark accent words.
+  bio: "I'm a full-stack engineer at *Western Union,* working on WUPOS, the retail agent portal behind *5M+ daily transactions* across 550,000+ locations. Outside of work I ship *AI products,* contribute to open source, and write about backend systems and the craft of building software.",
+  highlights: [
+    { value: 5, suffix: "M+", label: "Daily transactions through the systems I work on" },
+    { value: 25, suffix: "+", label: "Critical production bugs resolved at Western Union" },
+  ],
+  avatarUrl: "/me.png",
   skills: [
     "Java", 
     "Spring",
@@ -50,6 +56,7 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/projects", icon: FolderGit2Icon, label: "Projects" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {

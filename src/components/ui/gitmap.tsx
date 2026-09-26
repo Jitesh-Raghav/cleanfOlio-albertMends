@@ -218,7 +218,7 @@ export function Gitmap({
             ) : (
               <div
                 key={`${col}-${row}`}
-                className={cn("rounded-[2px]", showCounts && "flex items-center justify-center")}
+                className={cn("rounded-[3px]", showCounts && "flex items-center justify-center")}
                 style={{
                   gridRow: row + 1,
                   gridColumn: col + 1,
