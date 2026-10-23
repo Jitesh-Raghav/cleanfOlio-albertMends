@@ -93,8 +93,17 @@ const GlassSurface = ({
     return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
   };
 
+  const lastDisplacementMapRef = useRef<string | null>(null);
+
   const updateDisplacementMap = () => {
-    feImageRef.current?.setAttribute("href", generateDisplacementMap());
+    const feImage = feImageRef.current;
+    if (!feImage) return;
+    const map = generateDisplacementMap();
+    // Re-setting an identical href still makes the browser re-decode the map and
+    // rebuild the whole filter, so only touch it when the map actually changes.
+    if (map === lastDisplacementMapRef.current) return;
+    lastDisplacementMapRef.current = map;
+    feImage.setAttribute("href", map);
   };
 
   useEffect(() => {
@@ -133,14 +142,20 @@ const GlassSurface = ({
   useEffect(() => {
     if (!containerRef.current) return;
 
+    // The dock resizes on every frame while its icons magnify on hover. Rebuilding
+    // the SVG filter each frame is expensive, so wait until the size settles; the
+    // map is stretched to the surface meanwhile, which looks the same.
+    let timeout: number | undefined;
     const resizeObserver = new ResizeObserver(() => {
-      setTimeout(updateDisplacementMap, 0);
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(updateDisplacementMap, 120);
     });
 
     resizeObserver.observe(containerRef.current);
 
     return () => {
       resizeObserver.disconnect();
+      window.clearTimeout(timeout);
     };
   }, []);
 

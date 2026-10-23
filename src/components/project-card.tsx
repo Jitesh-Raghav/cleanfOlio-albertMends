@@ -1,5 +1,3 @@
-"use client";
-
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -12,7 +10,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
-import { useEffect, useRef } from "react";
+import { ProjectVideo } from "@/components/project-video";
 
 interface Props {
   title: string;
@@ -32,6 +30,12 @@ interface Props {
   className?: string;
 }
 
+/** First-frame still for a video, e.g. "/prep.mp4" -> "/posters/prep.webp". */
+function getPosterSrc(video: string) {
+  const name = video.split("/").pop()?.replace(/\.[^.]+$/, "");
+  return name ? `/posters/${name}.webp` : undefined;
+}
+
 export function ProjectCard({
   title,
   href,
@@ -45,40 +49,6 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const videoElement = videoRef.current;
-    if (!videoElement || !video) return;
-
-    // If autoplay is enabled, play immediately on mount
-    if (autoplay) {
-      void videoElement.play().catch(() => {
-        // Autoplay can still be blocked by browser policies.
-      });
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          void videoElement.play().catch(() => {
-            // Autoplay can still be blocked by browser policies.
-          });
-        } else {
-          videoElement.pause();
-        }
-      },
-      { threshold: 0.25, rootMargin: "100px 0px" }
-    );
-
-    observer.observe(videoElement);
-
-    return () => {
-      observer.disconnect();
-      videoElement.pause();
-    };
-  }, [video, autoplay]);
-
   return (
     <Card
       className={
@@ -90,14 +60,10 @@ export function ProjectCard({
         className={cn("block cursor-pointer", className)}
       >
         {video && (
-          <video
-            ref={videoRef}
+          <ProjectVideo
             src={video}
-            loop
-            muted
-            playsInline
-            preload={autoplay ? "auto" : "metadata"}
-            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
+            poster={getPosterSrc(video)}
+            autoplay={autoplay}
           />
         )}
         {image && (
