@@ -2,7 +2,7 @@
 
 import { Play, Sparkles } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type LoomEmbedProps = {
   src: string;
@@ -10,9 +10,36 @@ type LoomEmbedProps = {
 
 export function LoomEmbed({ src }: LoomEmbedProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [shouldMount, setShouldMount] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Loom's player pulls in a lot of script, so only create the iframe once the
+  // section is about to scroll into view (native lazy loading starts far earlier).
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setShouldMount(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMount(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-[#161616]">
+    <div ref={containerRef} className="relative aspect-video w-full overflow-hidden bg-[#161616]">
       <div
         aria-hidden={isLoaded}
         className={`absolute inset-0 z-10 flex items-center justify-center bg-[radial-gradient(circle_at_72%_20%,rgba(249,115,22,0.22),transparent_34%),linear-gradient(135deg,#111111_0%,#242424_100%)] transition-opacity duration-500 ${isLoaded ? "pointer-events-none opacity-0" : "opacity-100"}`}
@@ -45,15 +72,17 @@ export function LoomEmbed({ src }: LoomEmbedProps) {
         </div>
       </div>
 
-      <iframe
-        src={src}
-        title="Portfolio walkthrough video"
-        allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
-        allowFullScreen
-        loading="lazy"
-        onLoad={() => setIsLoaded(true)}
-        className={`relative z-0 h-full w-full border-0 transition-opacity duration-500 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-      />
+      {shouldMount && (
+        <iframe
+          src={src}
+          title="Portfolio walkthrough video"
+          allow="fullscreen; clipboard-write; encrypted-media; picture-in-picture"
+          allowFullScreen
+          loading="lazy"
+          onLoad={() => setIsLoaded(true)}
+          className={`relative z-0 h-full w-full border-0 transition-opacity duration-500 ${isLoaded ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
     </div>
   );
 }

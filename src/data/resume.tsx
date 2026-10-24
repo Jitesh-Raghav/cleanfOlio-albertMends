@@ -922,7 +922,7 @@ export const DATA = {
       location: "100xDevs.com",
       description:
        "Took part in Harkirat's Web Dev, DevOps and Blockchain cohort 3.0",      image:
-        "/cohort.png",
+        "/cohort.webp",
       win: "1st Place Winner",
       
     },
