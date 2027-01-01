@@ -4,49 +4,58 @@ import { HomeIcon, NotebookIcon } from "lucide-react";
 export const DATA = {
   name: "Jitesh Raghav",
   initials: "JK",
-  url: "https://jiteshraghav.vercel.app/",
-  location: "San Francisco, CA",
+  url: "https://jiteshraghav.xyz",
+  location: "Pune, India",
   locationLink: "https://www.google.com/maps/place",
   loomUrl: "https://www.loom.com/share/205f1b26eb324fbfa8f991c1fba65fc3",
-  //description:
-    //"Engineering Graduate ’25 from AIT, Pune. Building cool stuff and tweeting about tech. Very active on Twitter.",
-    description:
-  "Engineer building scalable backend systems, AI-powered products, contributing to open source, and occasionally shipping indie projects.",
+  description:
+    "Software engineer with 3 years in Java backends, payments and AI. Now building the platform Western Union agents use in 200+ countries.",
   summary:
-    //"At the end of 2022, I quit my job as a software engineer to go fulltime into building and scaling my own SaaS businesses. In the past, [I pursued a double degree in computer science and business](/#education), [interned at big tech companies in Silicon Valley](https://www.youtube.com/watch?v=d-LJ2e5qKdE), and [competed in over 21 hackathons for fun](/#hackathons). I also had the pleasure of being a part of the first ever in-person cohort of buildspace called [buildspace sf1](https://buildspace.so/sf1).",
-    "[Full-stack dev @WesternUnion](/#about) experienced in [Spring Boot, Java, React, and Next.js](/#skills). My background includes [full time SDE roles, opensource contributions, internships, freelance work, a ton of personal projects. ](/#)and a range of courses and [certifications](/#hackathons).",
+    "[Software engineer at Western Union](/#work), working in [Java, Spring Boot, Kafka, Elasticsearch and Angular](/#skills). Before that I built warehouse and CRM systems at a startup, interned on Java booking apps and freelanced. On the side I ship [AI products](/#projects): a trip planner that takes payments, a voice interviewer and a video maker.",
      avatarUrl: "/me.png",
   skills: [
-    "Java", 
-    "Spring",
+    "Java",
     "Spring Boot",
-    "REST",
+    "Spring Security",
+    "Spring Cloud",
+    "Hibernate",
+    "REST APIs",
     "Microservices",
-    "JavaScript",
+    "Kafka",
+    "RabbitMQ",
+    "SQL",
+    "MySQL",
+    "PostgreSQL",
+    "Redis",
+    "Elasticsearch",
     "TypeScript",
+    "JavaScript",
+    "Python",
+    "Go",
+    "Node.js",
     "Angular",
     "React",
-    "Redux",
     "Next.js",
-    "Tailwind",
-    "Playwright",
-    "Git",
-    "Docker",
-    "SQL",
-    "Redis",
-    "GraphQL",
-    "Kafka",
-    "Rabbit MQ",
+    "Redux",
+    "Tailwind CSS",
+    "AI Agents",
+    "MCP",
+    "RAG",
+    "LLM APIs",
+    "Tool Calling",
+    "Voice AI",
     "WebSockets",
-    "Ffmpeg",
-    "HLD",
-    "LLD",
+    "GraphQL",
+    "Docker",
     "JUnit",
-    "Playwright",
     "Jest",
+    "Playwright",
     "Maven",
-    "Elastic Search",
-    "Design Patterns"
+    "Git",
+    "FFmpeg",
+    "System Design",
+    "LLD",
+    "Design Patterns",
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -94,31 +103,32 @@ export const DATA = {
   },
 
   work: [
- {
+    {
       company: "Western Union",
       href: "https://www.westernunion.com/in/en/home.html",
       badges: [],
       location: "Hybrid",
       title: "Associate Software Engineer",
       logoUrl: "/wu.png",
-      start: "Jan 2025",
+      start: "Aug 2025",
       end: "Present",
       description: {
         intro:
-          "Working on WUPOS, Western Union's enterprise retail agent portal processing 5M+ daily transactions across 550,000+ agent locations globally.",
+          "Building WUPOS, the platform Western Union agents use to send and pay out money, in a network of 360,000 active locations and 285M+ transfers a year.",
         points: [
-          "Resolved 25+ critical production bugs preventing $150,000-$200,000 in revenue loss, reducing MTTR by 35% through permanent fixes and hot patches.",
-          "Patched an FX rate computation error causing excess fund disbursement across 100+ live transactions; fixed Angular UI state management defects and SSO authentication issues within 1 business day.",
-          "Contributed to event-driven microservices using Kafka for asynchronous inter-service communication handling millions of daily financial transactions.",
-          "Migrated services to Java 17 and Spring Boot 3, reducing runtime costs by 20% and eliminating technical debt.",
-          "Participated in system design discussions for high-availability, fault-tolerant microservices at production scale.",
+          "Resolved 25+ critical production bugs, saving $150K-$200K in revenue and cutting MTTR by 35% through permanent fixes and hot patches.",
+          "Patched an FX rate computation error affecting 100+ live transactions, and fixed the Angular UI and SSO defects that had blocked agents within 1 business day.",
+          "Work on event-driven microservices with Kafka, and migrated services to Java 17 and Spring Boot 3, cutting runtime costs by 20%.",
+          "Built a natural-language-to-SQL tool on Elasticsearch that finds the right tables and columns, writes the query and runs it from a web UI.",
+          "Built an AI code-review agent for pull requests, and MCP servers that connect AI assistants to Jira and Confluence.",
+          "Building a RAG incident copilot over Confluence runbooks and past ServiceNow tickets that suggests causes and fixes with cited sources.",
+          "Take part in system design discussions for high-availability, fault-tolerant microservices at production scale.",
         ],
       },
     },
-    
-         {
+    {
       company: "ViragVigyan",
-      href: "https://www.viragvigyan.com/",
+      href: "https://viragvigyan.app",
       badges: [],
       location: "Remote",
       title: "Full Stack Developer",
@@ -127,27 +137,16 @@ export const DATA = {
       end: "Jun 2025",
       description: {
         intro:
-          "Built and shipped full-stack features across multiple products in a remote startup environment.",
+          "Shipped backend and full-stack features across several products at a remote startup.",
         points: [
-          "Developed an RBAC system managing permissions across multiple user roles for a custom CRM platform, with Node.js backend services and Linux server deployment via SSH.",
-          "Built React UI components and integrated backend APIs for an inventory management system; developed responsive client landing pages and a movie publishing platform with an admin dashboard.",
-          "Managed MySQL database administration and leveraged Cloudflare Workers and R2 for scheduled jobs and object storage.",
+          "Worked on a 56-endpoint Node.js, Express and MySQL backend for a warehouse platform: indents, agreements, invoices, disputes, and quarterly payments with GST and TDS.",
+          "Built role-based access control across several user roles for a custom CRM, with Node.js services deployed to Linux servers over SSH.",
+          "Built a movie publishing platform in React and TypeScript, with an admin dashboard, show times and Firebase login.",
+          "Built React screens and connected the APIs for an inventory system, and shipped responsive client landing pages.",
+          "Managed MySQL databases, and used Cloudflare Workers and R2 for scheduled jobs and file storage.",
         ],
       },
     },
-    
-    // {
-    //   company: "Shopify",
-    //   badges: [],
-    //   href: "https://shopify.com",
-    //   location: "Remote",
-    //   title: "Software Engineer",
-    //   logoUrl: "/shopify.svg",
-    //   start: "January 2021",
-    //   end: "April 2021",
-    //   description:
-    //     "Implemented a custom Kubernetes controller in Go to automate the deployment of MySQL and ProxySQL custom resources in order to enable 2,000+ internal developers to instantly deploy their app databases to production. Wrote several scripts in Go to automate MySQL database failovers while maintaining master-slave replication topologies and keeping Zookeeper nodes consistent with changes.",
-    // },
     {
       company: "Nexus Software",
       href: "https://www.nexussoft.com/",
@@ -158,28 +157,28 @@ export const DATA = {
       start: "Jan 2024",
       end: "Apr 2024",
       description: {
-        intro: "Backend development internship focused on Java-based application development.",
+        intro: "Backend internship on Java applications.",
         points: [
-          "Built and maintained Java booking management applications using Core Java, JSP, Servlets, and MySQL, delivering client-facing features end to end.",
-          "Debugged production defects and improved system reliability following software development best practices in an agile team environment.",
+          "Built and maintained booking management applications end to end in Core Java, JSP, Servlets and MySQL.",
+          "Debugged production defects and improved reliability as part of an agile team.",
         ],
       },
     },
     {
-      company: "Open Source Contributor",
-      href: "https://li.me/",
+      company: "Open Source",
+      href: "https://github.com/Jitesh-Raghav",
       badges: [],
       location: "Remote",
-      title: "Active Contributor to Community Projects",
+      title: "Apache JMeter contributor, and author of my own tools",
       logoUrl: "/os.png",
-      start: "Oct 2023",
-      end: "Jan 2024",
+      start: "Sep 2024",
+      end: "Present",
       description:
-        "Regularly contribute to open-source projects, focusing on Java, Spring Boot, Next.js etc. Contributions include bug fixes, new feature implementations, and code optimization across various repositories. Collaborate with global developers, enhancing code quality and fostering continuous learning within the open-source community"
-      },
-      {
+        "Had a fix merged into Apache JMeter (pull request 6343). I also publish my own projects as open source, including NotMedium, a hand-picked index of 320 engineering blogs, a Spring Cloud microservices setup and a Python MCP server.",
+    },
+    {
       company: "Upwork",
-      href: "https://www.upwork.com/freelancers/~01fdf6a38198f395a4",
+      href: "https://github.com/Jitesh-Raghav",
       badges: [],
       location: "Remote",
       title: "Freelance Software Engineer",
@@ -187,38 +186,13 @@ export const DATA = {
       start: "Jun 2023",
       end: "Dec 2023",
       description: {
-        intro: "Delivered full-stack client projects independently across frontend and backend.",
+        intro: "Delivered full-stack client projects on my own, frontend and backend.",
         points: [
-          "Built a movie recommendation platform with personalized content discovery, responsive UI, and seamless UX using React.",
-          "Developed and deployed a URL shortener with custom link generation, redirection management, and usage analytics.",
+          "Built a movie recommendation platform in React with personalized content discovery and a responsive UI.",
+          "Developed and deployed a URL shortener with link generation, expiry dates and redirects.",
         ],
       },
     },
- 
-    // {
-    //   company: "Splunk",
-    //   href: "https://splunk.com",
-    //   badges: [],
-    //   location: "San Jose, CA",
-    //   title: "Software Engineer",
-    //   logoUrl: "/splunk.svg",
-    //   start: "January 2019",
-    //   end: "April 2019",
-    //   description:
-    //     "Co-developed a prototype iOS app with another intern in Swift for the new Splunk Phantom security orchestration product (later publicly demoed and launched at .conf annual conference in Las Vegas). Implemented a realtime service for the iOS app in Django (Python) and C++; serialized data using protobufs transmitted over gRPC resulting in an approximate 500% increase in data throughput.",
-    // },
-    
-    // {
-    //   company: "Hacktober Fest 2024",
-    //   href: "https://github.com/Jitesh-Raghav",
-    //   badges: [],
-    //   location: "Remote",
-    //   title: "Contributed to Opensource",
-    //   logoUrl: "/mitremedia.png",
-    //   start: "Oct 2024",
-    //   end: "Nov 2024",
-    //   description:
-    //    "Participated in Hacktoberfest 2024, contributing to open-source projects by fixing bugs, improving documentation, and adding new features. Enhanced coding skills while collaborating within the open-source community."  },
   ],
   education: [
     // {
@@ -232,7 +206,7 @@ export const DATA = {
     {
       school: "Army Institute of Technology, Pune",
       href: "https://www.aitpune.com/",
-      degree: "Bachelor of Engineering, Elctronics and Telecommunication",
+      degree: "B.Tech, Electronics and Telecommunication Engineering",
       logoUrl: "/ait.jpeg",
       start: "2021",
       end: "2025",
@@ -255,55 +229,138 @@ export const DATA = {
     // },
   ],
   projects: [
-     {
-      title: "PrepSlay",
-      href: "https://prepslay.vercel.app",
-      dates: "May 2025 - June 2025",
+    {
+      title: "GoRoam",
+      href: "https://www.goroam.world",
+      dates: "Jun 2025 - Present",
       active: true,
       description:
-        "AI mock interview platform with Vapi voice AI, Deepgram transcription, and OpenRouter-generated questions for 10+ roles. Includes Supabase sessions, Play.ht voice synthesis, and credit-based payments.",
+        "AI trip planner that turns one sentence into a day-by-day plan with places, costs and stays. Day 1 loads first while parallel workers write the rest. Has an AI concierge, WhatsApp daily plans, offline access and payments that survive a repeated webhook.",
       technologies: [
-        "React",  
-        "Javascript",
-        "Tailwind CSS", 
-        "Vapi",
-        "Supabase",
-        "OAuth",
-        "Play.ht",
-        "Deepgram",
-        "Openrouter",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "OpenAI API",
+        "Dodo Payments",
+        "Google Places",
       ],
       links: [
         {
           type: "Website",
-          href: "https://prepslay.vercel.app/",
+          href: "https://www.goroam.world",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
-          href: "https://github.com/Jitesh-Raghav/BigYikes.js",
+          href: "https://github.com/Jitesh-Raghav/GoRoam",
           icon: <Icons.github className="size-3" />,
         },
       ],
-       image: "",
-      video:
-        "/prep.mp4",
+      image: "",
+      video: "/goro.mp4",
     },
-
-     {
-      title: "KwikReels",
-      href: "https://kwik-reels.vercel.app",
-      dates: "April 2025 - May 2025",
+    {
+      title: "PrepSlay",
+      href: "https://prepslay.vercel.app",
+      dates: "Jun 2025 - Present",
       active: true,
       description:
-        "AI short-form video creator that turns prompts into scripts, voiceovers, styled visuals, captions, and music. Supports cinematic, watercolor, cartoon, graphic, and anime styles with credit-based payments.",
+        "AI interviewer that works by voice. It writes questions from the job description, holds a live call with the candidate, then scores them on four skills. Recruiters share a link and get the report. Runs on credit-based payments.",
       technologies: [
-        "Next.js",  
-        "Typescript",
-        "Tailwind CSS", 
+        "Next.js",
+        "JavaScript",
+        "Vapi",
+        "Deepgram",
+        "OpenRouter",
+        "Supabase",
+        "Tailwind CSS",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://prepslay.vercel.app",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/PrepSlay.io",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "/prep.mp4",
+    },
+    {
+      title: "Reserv",
+      href: "https://github.com/Jitesh-Raghav/Ticket-Booking-Concurrent",
+      dates: "Sep 2024",
+      active: true,
+      description:
+        "Movie ticket booking API, built for the moment two people want the same seat. It locks the seats and creates the booking in one SERIALIZABLE transaction, so no seat is ever sold twice.",
+      technologies: [
+        "Java 17",
+        "Spring Boot 3",
+        "Spring Data JPA",
+        "MySQL",
+        "Maven",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/Ticket-Booking-Concurrent",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/ticket.png",
+      video: "",
+    },
+    {
+      title: "ProAssign",
+      href: "https://proassign.vercel.app/",
+      dates: "Feb 2024",
+      active: true,
+      description:
+        "Project and bug tracker where teams create projects, assign issues, comment, invite members and chat. Paid plans run through Razorpay.",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "React",
+        "Redux",
+        "MySQL",
+        "Razorpay",
+        "Tailwind CSS",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://proassign.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/ProAssign-FE",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "/nn.mp4",
+    },
+    {
+      title: "KwikReels",
+      href: "https://kwik-reels.vercel.app",
+      dates: "2025",
+      active: true,
+      description:
+        "AI video maker. The script, voice-over, captions, images and final render run as separate background steps that retry on their own. Supports cinematic, watercolor, cartoon, graphic and anime styles, with credit-based payments.",
+      technologies: [
+        "Next.js",
+        "JavaScript",
         "Inngest",
-        "Firebase",
-        "ConvexDb",
+        "Convex",
+        "Gemini",
+        "Deepgram",
+        "Remotion",
       ],
       links: [
         {
@@ -313,28 +370,135 @@ export const DATA = {
         },
         {
           type: "Source",
-          href: "https://github.com/Jitesh-Raghav/BigYikes.js",
+          href: "https://github.com/Jitesh-Raghav/KwikReels",
           icon: <Icons.github className="size-3" />,
         },
       ],
-       image: "",
-      video:
-        "/kwik.mp4",
+      image: "",
+      video: "/kwik.mp4",
+    },
+    {
+      title: "CramIt",
+      href: "https://www.cramit.site",
+      dates: "2025 - Present",
+      active: true,
+      description:
+        "AI learning companion that turns any topic into a short course of flashcards, then quizzes you until it sticks. Runs on credit-based payments.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Prisma",
+        "OAuth",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://www.cramit.site",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "/cramit.mp4",
+    },
+    {
+      title: "Zypher",
+      href: "#",
+      dates: "Sep 2024",
+      active: true,
+      description:
+        "Trading platform with 45+ REST APIs for wallets, buy and sell orders, watchlists and admin-approved withdrawals. Sign-in uses JWT, Google and email OTP, and wallet top-ups run through Razorpay and Stripe.",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "MySQL",
+        "Razorpay",
+        "Stripe",
+        "React",
+      ],
+      links: [],
+      image: "",
+      video: "",
+    },
+    {
+      title: "Spring Cloud Microservices",
+      href: "https://github.com/Jitesh-Raghav/Microservices",
+      dates: "Feb 2024 - Jul 2024",
+      active: true,
+      description:
+        "Two services behind an API gateway, with Eureka discovery, load-balanced OpenFeign calls and a config server that updates settings over RabbitMQ without a restart.",
+      technologies: [
+        "Java",
+        "Spring Cloud Gateway",
+        "Eureka",
+        "OpenFeign",
+        "RabbitMQ",
+        "MySQL",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/Microservices",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+    {
+      title: "Siegel",
+      href: "https://siegel.live",
+      dates: "2026 - Present",
+      active: true,
+      description:
+        "Turns Stripe invoices into German e-invoices (ZUGFeRD and XRechnung). Signed webhooks feed a Postgres job queue, and a worker creates and validates each file before it is sent. In early access.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Stripe API",
+        "PostgreSQL",
+        "Docker",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://siegel.live",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+    {
+      title: "MCP Server",
+      href: "#",
+      dates: "Jul 2025",
+      active: true,
+      description:
+        "Python MCP server that turns web pages and PDFs into clean Markdown for a WhatsApp AI assistant, behind bearer-token auth.",
+      technologies: [
+        "Python",
+        "FastMCP",
+        "Pydantic",
+        "httpx",
+      ],
+      links: [],
+      image: "",
+      video: "",
     },
     {
       title: "NotMedium",
       href: "https://notmedium-self.vercel.app/",
-      dates: "June 2025",
+      dates: "Jul 2025 - Present",
       active: true,
       description:
-        "A dashboard to access the tech/engineering blogs of all the major tech companies in one place.",
+        "320 engineering blogs from tech companies, picked by hand and searchable in one place.",
       technologies: [
-        "Next.js",  
-        "Typescript",
-        "Tailwind CSS", 
-        "Shadcn",
-        "Lucide Icons",
-        "Email.js"
+        "Next.js",
+        "JavaScript",
+        "Tailwind CSS",
       ],
       links: [
         {
@@ -348,25 +512,49 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-       image: "/blogmed.png",
-      video:
-        "",
+      image: "/blogmed.png",
+      video: "",
     },
-     {
-      title: "Drawscribe.io",
-      href: "https://drawscribe-io.vercel.app/",
-      dates: "Aug 2024 - Oct 2024",
+    {
+      title: "Chirper-X",
+      href: "https://github.com/Jitesh-Raghav/Chirper-X-Backend",
+      dates: "2024",
       active: true,
       description:
-     "Drawscribe.io is an interactive drawing and guessing game built with WebSocket, Spring Boot, and React, offering real-time multiplayer fun for users to showcase creativity and guessing skills.",
-        technologies: [
+        "Micro-blogging app with posts, replies, reposts, likes and follows. Spring Boot REST API with Spring Security and JWT login, and a React front end.",
+      technologies: [
+        "Java",
         "Spring Boot",
+        "Spring Security",
+        "JWT",
         "React",
+        "Redux",
+        "MySQL",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/Chirper-X-Backend",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "/chirp.mp4",
+    },
+    {
+      title: "Drawscribe.io",
+      href: "https://drawscribe-io.vercel.app/",
+      dates: "Aug 2024 - Nov 2024",
+      active: true,
+      description:
+        "Drawing and guessing game. A Spring Boot API handles players, rooms, rounds, words, messages and scores, with a React canvas on top.",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "React",
+        "Konva",
         "Tailwind CSS",
-        "Web Sockets",
-        "Howler.js",
-       "DiceBear",
-        "Fabric.js"
       ],
       links: [
         {
@@ -381,130 +569,37 @@ export const DATA = {
         },
       ],
       image: "",
-      video:
-        "/draw.mp4",
+      video: "/draw.mp4",
     },
-   
-   
     {
-      title: "CramIt",
-      href: "https://cram-it-rouge.vercel.app",
-      dates: "March 2025 - March 2025",
+      title: "DocHouse",
+      href: "https://chromewebstore.google.com/detail/dochouse/bfiklficoamhlojcefkjaeamidnlbgbj",
+      dates: "2024",
       active: true,
       description:
-        "AI learning companion that turns any topic into short courses, quizzes, facts, and visual flashcards across multiple categories, powered by credit-based payments.",
+        "Chrome extension that converts 7+ file types to PDF: Word, PowerPoint, Excel, text and images. A Spring Boot service does the work with Apache POI, iText and PDFBox.",
       technologies: [
-        "Next.js",  
-        "Typescript",
-        "Tailwind CSS", 
-        "Shadcn",
-        "Supabase",
-        "Prisma",
-        "OAuth"
+        "Java",
+        "Spring Boot",
+        "Apache POI",
+        "iText",
+        "PDFBox",
+        "JavaScript",
       ],
       links: [
         {
           type: "Website",
-          href: "https://cram-it-rouge.vercel.app",
+          href: "https://chromewebstore.google.com/detail/dochouse/bfiklficoamhlojcefkjaeamidnlbgbj",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
-          href: "https://github.com/Jitesh-Raghav",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-       image: "",
-      video:
-        "/cramit.mp4",
-    },
-    {
-      title: "GoRoam",
-      href: "https://goroam.vercel.app",
-      dates: "April 2025 - April 2025",
-      active: true,
-      description:
-        "AI travel assistant that creates personalized day-by-day itineraries, ticket plans, and budgets. Customize trips by duration, group size, and style, with credit-based payments built in.",
-      technologies: [
-        "React",  
-        "Typescript",
-        "Tailwind CSS", 
-        "NextAuth.js",
-        "Supabase",
-        "Prisma"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://goroam.vercel.app",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-       image: "",
-      video:
-        "/goro.mp4",
-    },
-    {
-      title: "Memic",
-      href: "https://memic-five.vercel.app",
-      dates: "July 2025",
-      active: true,
-      description:
-        "An open-source tool for creating viral memes with the help of thousands of trending meme templates from all over the internet.",
-      technologies: [
-        "Next.js",  
-        "Typescript",
-        "Tailwind CSS", 
-        "React Motion",
-        "Zustand",
-        "HTML5Canvas",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://memic-five.vercel.app",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/memic",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-       image: "/memdk.PNG",
-      video:
-        "",
-    },
-    {
-      title: "Synos",
-      href: "",
-      dates: "Upcoming",
-      active: true,
-      description:
-       "A metaverse based meeting website.",
-          technologies: [
-        "COMING SOON"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "",
+          href: "https://github.com/Jitesh-Raghav/DocHouse-SpringBoot",
           icon: <Icons.github className="size-3" />,
         },
       ],
       image: "",
-      video:
-        "synos.mp4",
+      video: "/doc.mp4",
     },
     {
       title: "BigYikes.js",
@@ -538,39 +633,6 @@ export const DATA = {
       video:
         "/big.mp4",
     },
-   
-    {
-      title: "Chirper-X",
-      href: "https://chirper-x.vercel.app/home",
-      dates: "Jan 2024 - Feb 2024",
-      active: true,
-      description:
-        "Chirper-X is a micro-blogging app with 200+ active users, offering multimedia posts, user profiles, and subscription upgrades to boost engagement.",
-      technologies: [
-        "JWT","Java","Spring Boot", 
-        "React", 
-        "Redux", 
-        "Tailwind CSS", 
-        "MUI",
-        "MySQL",
-        "Cloudinary"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://chirper-x.vercel.app/home",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/Chirper-X-Backend",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video:"/chirp.mp4",
-    },
-
     {
       title: "Blitzkrieg",
       href: "https://blitzkrieg-beryl.vercel.app/",
@@ -602,9 +664,12 @@ export const DATA = {
       dates: "Nov 2023",
       active: true,
       description:
-       "A URL shortening website which provides quick, easy-to-use link shortening, analytics tracking, and custom URL options, making link management efficient and accessible.",     
-        technologies: [
-          "HTML", "CSS", "JavaScript", "Spring Boot", "MySQL"
+        "URL shortener in Spring Boot with hashed short links, expiry dates and redirects.",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "JavaScript",
       ],
       links: [
         {
@@ -619,124 +684,52 @@ export const DATA = {
         },
       ],
       image: "",
-       video: "url.mp4",
+      video: "/url.mp4",
     },
     {
-      title: "ProAssign",
-      href: "https://proassign.vercel.app/",
-      dates: "Feb 2024",
+      title: "Memic",
+      href: "https://memic-five.vercel.app",
+      dates: "July 2025",
       active: true,
       description:
-      "A project and bug management platform where users can create projects, assign tasks, invite collaborators, and track progress. Includes real-time chat for seamless team communication.",      technologies: [
-        "React", "Redux", "Tailwind CSS", "Shadcn UI", "Spring Boot", "MySQL", "Razorpay",
+        "An open-source tool for creating viral memes with the help of thousands of trending meme templates from all over the internet.",
+      technologies: [
+        "Next.js",  
+        "Typescript",
+        "Tailwind CSS", 
+        "React Motion",
+        "Zustand",
+        "HTML5Canvas",
       ],
       links: [
         {
           type: "Website",
-          href: "https://proassign.vercel.app/",
+          href: "https://memic-five.vercel.app",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
-          href: "https://github.com/Jitesh-Raghav/ProAssign-FE",
+          href: "https://github.com/Jitesh-Raghav/memic",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
-      video:
-        "/nn.mp4",
-    },
-    {
-      title: "DocHouse",
-      href: "https://chromewebstore.google.com/detail/dochouse/bfiklficoamhlojcefkjaeamidnlbgbj?authuser=0&hl=en-GB",
-      dates: "April 2024",
-      active: true,
-      description:
-     "Built a Chrome extension converting 7+ file types to PDF, processing files daily. Optimized with Spring Boot, cutting processing time by 30% using Apache POI and PDFBox, with 100+ installs.",
-         technologies: [
-          "HTML", "CSS", "JavaScript","Apache POI", "JODConvertor", "Spring Boot"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://chromewebstore.google.com/detail/dochouse/bfiklficoamhlojcefkjaeamidnlbgbj?authuser=0&hl=en-GB",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/DocHouse-ChromeExtension",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "doc.mp4",
-    },
-    {
-      title: "NetflixGPT",
-      href: "https://netflix-gpt-zeta-swart.vercel.app/",
-      dates: "April 2024",
-      active: true,
-      description:
-    "A movie recommendation website that generates tailored movie lists based on user prompts, offering quick suggestions for any mood or genre.",    technologies: [
-          "HTML", "CSS", "JavaScript","Apache POI", "JODConvertor", "Spring Boot"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://netflix-gpt-zeta-swart.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/Netflix-GPT",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "/netf.mp4",
-    },
-    {
-      title: "Reserv",
-      href: "https://github.com/Jitesh-Raghav/Ticket-Booking-Concurrent",
-      dates: "April 2024",
-      active: true,
-      description:
-       "A Movie Ticket Booking website with transaction isolation to manage concurrent seat bookings and prevent race conditions. Features include user authentication, movie listings, and booking.",  technologies: [
-         "HTML", "CSS", "JavaScript", "Spring Boot","Spring Security", "Maven","Swagger", "JWT", "Spring Data JPA"
-      ],
-      links: [
-        // {
-        //   type: "Website",
-        //   href: "https://chromewebstore.google.com/detail/dochouse/bfiklficoamhlojcefkjaeamidnlbgbj?authuser=0&hl=en-GB",
-        //   icon: <Icons.globe className="size-3" />,
-        // },
-        {
-          type: "Source",
-          href: "https://github.com/Jitesh-Raghav/Ticket-Booking-Concurrent",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/ticket.png",
+       image: "/memdk.PNG",
       video:
         "",
     },
     {
       title: "Multithreaded WebServer",
       href: "https://github.com/Jitesh-Raghav/Multithreaded-WebServer",
-      dates: "April 2024",
+      dates: "2024",
       active: true,
       description:
-    "Its a High-performance HTTP server utilizing multithreading for concurrent client connections. Features robust request handling, optimized resource allocation, and scalable architecture.",    technologies: [
-          "Java", "JMeter"
+        "A Java socket server written twice, single-threaded and with a thread per connection, to compare the two under load in JMeter.",
+      technologies: [
+        "Java",
+        "Multithreading",
+        "JMeter",
       ],
       links: [
-        // {
-        //   type: "Website",
-        //   href: "https://chromewebstore.google.com/detail/dochouse/bfiklficoamhlojcefkjaeamidnlbgbj?authuser=0&hl=en-GB",
-        //   icon: <Icons.globe className="size-3" />,
-        // },
         {
           type: "Source",
           href: "https://github.com/Jitesh-Raghav/Multithreaded-WebServer",
@@ -744,8 +737,31 @@ export const DATA = {
         },
       ],
       image: "",
-      video:
-        "server.mp4",
+      video: "/server.mp4",
+    },
+    {
+      title: "NetflixGPT",
+      href: "https://github.com/Jitesh-Raghav/Netflix-GPT",
+      dates: "April 2024",
+      active: true,
+      description:
+        "Movie finder that turns a mood or a prompt into a list of films, using the OpenAI and TMDB APIs.",
+      technologies: [
+        "React",
+        "Redux",
+        "OpenAI API",
+        "TMDB API",
+        "Firebase",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Jitesh-Raghav/Netflix-GPT",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "/netf.mp4",
     },
     {
       title: "FarMore",
@@ -772,7 +788,6 @@ export const DATA = {
       video:
         "farm.mp4",
     },
-   
   ],
   hackathons: [
     {
@@ -791,7 +806,7 @@ export const DATA = {
       dates: "Oct, 2023",
       location: "Udemy",
       description:
-        "Gained expertise in Spring 6 and Spring Boot 3, focusing on building RESTful APIs, dependency injection, and application configuration..",
+        "Gained expertise in Spring 6 and Spring Boot 3, focusing on building RESTful APIs, dependency injection, and application configuration.",
       image:
         "/spring.png",
       mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
