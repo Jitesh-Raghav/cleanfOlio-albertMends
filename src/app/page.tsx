@@ -26,28 +26,29 @@ const BLUR_FADE_DELAY = 0.04;
 
 
 export const metadata = {
-  metadataBase: new URL("https://jiteshraghav.vercel.app"),
-  title: "Jitesh Raghav | Full Stack Dev",
-  description: "I'm Jitesh, a full-stack developer who builds fast, modern web apps.",
+  metadataBase: new URL("https://jiteshraghav.xyz"),
+  title: "Jitesh Raghav | Java Backend & AI Engineer",
+  description: "Software engineer with 3 years in Java backends, payments and AI products. Now at Western Union.",
   twitter: {
     card: "summary_large_image",
     site: "@okayjitesh",
-    title: "Jitesh's Portfolio",
-    description: "I'm Jitesh, a full-stack developer who builds fast, modern web apps.",
-    images: ["/over.png"], // Relative works now
+    title: "Jitesh Raghav | Java Backend & AI Engineer",
+    description: "Software engineer with 3 years in Java backends, payments and AI products. Now at Western Union.",
+    images: ["/preview.png"], // Relative works now
   },
 };
 
 
 
 export default function Page() {
+  const featured = [
+    "payment-idempotency",
+    "how-money-transfers-work",
+    "how-cursor-edits-15files-at-once",
+  ];
   const recentPosts = getBlogPosts()
-    .sort(
-      (a, b) =>
-        new Date(b.metadata.publishedAt).getTime() -
-        new Date(a.metadata.publishedAt).getTime()
-    )
-    .slice(0, 3);
+    .filter((post) => featured.includes(post.slug))
+    .sort((a, b) => featured.indexOf(a.slug) - featured.indexOf(b.slug));
 
  const loomEmbedUrl = DATA.loomUrl.replace(
     "https://www.loom.com/share/",
@@ -201,9 +202,8 @@ export default function Page() {
                   Check out my latest work
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorites.
+                  Payment flows, Spring Boot services, AI agents and products
+                  people can use today. Here are a few of my favorites.
                 </p>
               </div>
             </div>

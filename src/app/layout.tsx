@@ -24,7 +24,7 @@
 //     description: DATA.description,
 //     url: DATA.url,
 //     siteName: DATA.name,
-//     images: [`${DATA.url}/over.png`], // good for LinkedIn, Discord etc.
+//     images: [`${DATA.url}/preview.png`], // good for LinkedIn, Discord etc.
 //     locale: "en_US",
 //     type: "website",
 //   },
@@ -33,7 +33,7 @@
 //     description: DATA.description,
 //     card: "summary_large_image",
 //     site: "@okayjitesh",
-//     images: [`${DATA.url}/over.png`],
+//     images: [`${DATA.url}/preview.png`],
 //   },
 //   robots: {
 //     index: true,
@@ -101,7 +101,7 @@ const fontSans = FontSans({
 
 // Export static metadata for bots
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url), // e.g., https://jiteshraghav.vercel.app
+  metadataBase: new URL(DATA.url), // e.g., https://jiteshraghav.xyz
   title: {
     default: DATA.name, // e.g., "Jitesh Raghav"
     template: `%s | ${DATA.name}`,
@@ -116,7 +116,7 @@ export const metadata: Metadata = {
     description: DATA.description,
     url: DATA.url,
     siteName: DATA.name,
-    images: [`${DATA.url}/over.png`], // ✅ Absolute URL
+    images: [`${DATA.url}/preview.png`], // ✅ Absolute URL
     locale: "en_US",
     type: "website",
   },
@@ -126,7 +126,7 @@ export const metadata: Metadata = {
     description: DATA.description,
     site: "@okayjitesh",
     creator: "@okayjitesh",
-    images: [`${DATA.url}/over.png`], // ✅ Required for Twitter Card
+    images: [`${DATA.url}/preview.png`], // ✅ Required for Twitter Card
   },
   robots: {
     index: true,

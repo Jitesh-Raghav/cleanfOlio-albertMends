@@ -5,14 +5,14 @@ export const metadata = {
   title: "Blog",
   description: "Engineering blogs on Java, Spring Boot, System Design, AI and Distributed Systems.",
   alternates: {
-    canonical: "https://jiteshraghav.vercel.app/blog",
+    canonical: "https://jiteshraghav.xyz/blog",
   },
   openGraph: {
     title: "Engineering Blog | Jitesh Raghav",
     description:
       "Thoughts on Java, Spring Boot, Distributed Systems, AI and System Design.",
-    url: "https://jiteshraghav.vercel.app/blog",
-    images: ["https://jiteshraghav.vercel.app/blogd.jpeg"],
+    url: "https://jiteshraghav.xyz/blog",
+    images: ["https://jiteshraghav.xyz/blogd.jpeg"],
   },
 };
 
