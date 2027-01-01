@@ -431,6 +431,14 @@ The same idea appears everywhere.
 
 Any operation that **must happen exactly once** eventually relies on idempotency.
 
+## How I Did It in GoRoam
+
+GoRoam is my AI trip planner. It sells passes through Dodo Payments, and Dodo tells my server about each payment with a webhook. If a delivery fails, Dodo sends the same webhook again.
+
+So the payment ID is a unique column in the database, and the payment and the pass are saved in one transaction. When the same webhook arrives twice, the second insert breaks the unique rule, the whole transaction rolls back, and the customer still has one pass. If anything else goes wrong, my server answers with a 500 and Dodo tries again later.
+
+[Here's the code.](https://github.com/Jitesh-Raghav/GoRoam/blob/main/src/lib/grant-pass.ts)
+
 ## Final Thoughts
 
 Building a payment system isn't about calling a bank API.

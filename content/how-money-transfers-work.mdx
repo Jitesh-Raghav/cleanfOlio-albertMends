@@ -23,7 +23,7 @@ POST /transfer
 
 {
   "sender":"John",
-  "receiver":"Alex",
+  "receiver":"Seth",
   "amount":100,
   "currency":"USD"
 }
@@ -80,18 +80,29 @@ The sender's balance is reduced.
 This operation is usually wrapped inside a database transaction.
 
 ```java
-@Transactional
-public void debit(Account account,double amount){
+public interface AccountRepository extends JpaRepository<Account, Long> {
 
-    if(account.getBalance()<amount){
+    // Locks the row until this transaction ends
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select a from Account a where a.id = :id")
+    Optional<Account> findByIdForUpdate(@Param("id") Long id);
+}
+
+@Transactional
+public void debit(Long accountId, BigDecimal amount) {
+
+    Account account = accountRepository.findByIdForUpdate(accountId)
+            .orElseThrow(AccountNotFoundException::new);
+
+    if (account.getBalance().compareTo(amount) < 0) {
         throw new InsufficientFundsException();
     }
 
-    account.setBalance(
-        account.getBalance()-amount
-    );
+    account.setBalance(account.getBalance().subtract(amount));
 }
 ```
+
+Two details matter here. The amount is a `BigDecimal`, because a `double` can't store 0.10 exactly. And the account row is locked. Without that, two debits can both read $100, both pass the check, and both go through.
 
 Using `@Transactional` ensures that either everything succeeds or everything rolls back.
 
@@ -127,6 +138,8 @@ Now different services can process the transaction independently.
 
 This keeps services loosely coupled.
 
+One catch: if the service crashes after the debit but before it publishes the event, nobody downstream ever hears about it. The usual fix is to save the event in the same database transaction as the debit, and publish it from that table. That's called a transactional outbox.
+
 ## Step 6: Settlement
 
 This is where most people get confused.
@@ -147,7 +160,7 @@ Receiver Bank
 Receiver Account
 ```
 
-From the user's perspective, the receiver gets paid (confused how? Skip to Step 7).
+From the user's perspective, the receiver gets paid.
 
 Behind the scenes, banks later settle the net balances between themselves through established financial networks.
 
